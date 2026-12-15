@@ -1,0 +1,6 @@
+outils/.code-ecran
+.dev.vars
+.wrangler/
+node_modules/
+__pycache__/
+*.local.html

@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>AFFIC</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Crect x='6.5' y='8.5' width='19' height='13' rx='2.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M12.5 25.5h7M16 21.5v4' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M10.5 13h7M10.5 17h11' stroke='%230a84ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#0a0a0b);--fg:light-dark(#0a0a0b,#fafafa);--card:light-dark(#fff,#111113);--side:light-dark(#fafafa,#0d0d0f);
+  --muted:light-dark(#f4f4f5,#1c1c1f);--mfg:light-dark(#71717a,#a1a1aa);--border:light-dark(#e4e4e7,#27272a);--input:light-dark(#d4d4d8,#3f3f46);
+  --pri:light-dark(#18181b,#fafafa);--pfg:light-dark(#fafafa,#18181b);--ring:light-dark(#a1a1aa,#71717a);--acc:light-dark(#f4f4f5,#27272a);
+  --ok:light-dark(#15803d,#4ade80);--err:light-dark(#dc2626,#f87171);--warn:light-dark(#b45309,#fbbf24);--r:8px}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
+.muted{color:var(--mfg)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* éléments de base */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:36px;padding:0 14px;border-radius:var(--r);border:1px solid var(--border);background:var(--card);cursor:pointer;font-weight:500;white-space:nowrap;transition:background .15s}
+.btn:hover{background:var(--acc)}
+.btn.pri{background:var(--pri);color:var(--pfg);border-color:var(--pri)}
+.btn.pri:hover{opacity:.9}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:var(--acc)}
+.btn.danger{color:var(--err)}
+.btn.sm{height:30px;padding:0 10px;font-size:13px}
+.btn.icon{width:44px;padding:0}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn:focus-visible,.in:focus-visible,select.in:focus-visible,.nav a:focus-visible,.sw input:focus-visible+span{outline:2px solid var(--ring);outline-offset:2px}
+.in{width:100%;height:36px;padding:0 12px;border-radius:var(--r);border:1px solid var(--input);background:transparent}
+textarea.in{height:auto;min-height:84px;padding:8px 12px;resize:vertical}
+select.in{appearance:none;padding-right:32px;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2371717a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat right 10px center}
+select.in option{background:var(--card);color:var(--fg)}
+label.f{display:grid;gap:6px;font-weight:500}
+label.f small{font-weight:400;color:var(--mfg)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+.card>header{padding:20px 24px 0}
+.card>header p{margin:4px 0 0;color:var(--mfg)}
+.card>.bd{padding:20px 24px 24px;display:grid;gap:16px}
+.card>footer{padding:12px 24px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;align-items:center;background:var(--side);border-radius:0 0 12px 12px}
+.card>footer .msg{margin-right:auto}
+.badge{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:500;border:1px solid var(--border);background:var(--muted)}
+.badge.ok{color:var(--ok)} .badge.err{color:var(--err)} .badge.warn{color:var(--warn)}
+.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+.msg{font-size:13px;color:var(--mfg)} .msg.ok{color:var(--ok)} .msg.err{color:var(--err)}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw span.t{flex:none;width:36px;height:20px;border-radius:999px;background:var(--input);position:relative;transition:background .15s}
+.sw span.t::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgb(0 0 0/.2)}
+.sw input:checked+span.t{background:var(--pri)}
+.sw input:checked+span.t::after{transform:translateX(16px);background:var(--pfg)}
+.chk{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:var(--r);cursor:pointer}
+.chk:hover{background:var(--acc)}
+.chk input{accent-color:var(--pri);width:16px;height:16px;margin:0}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:middle}
+th{font-weight:500;color:var(--mfg);font-size:13px}
+tr:last-child td{border-bottom:0}
+.tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r)}
+.empty{padding:24px;text-align:center;color:var(--mfg)}
+/* connexion */
+.gate{min-height:100dvh;display:grid;place-items:center;padding:24px}
+.gate .card{width:min(400px,100%)}
+.logo{width:40px;height:40px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Crect x='6.5' y='8.5' width='19' height='13' rx='2.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M12.5 25.5h7M16 21.5v4' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M10.5 13h7M10.5 17h11' stroke='%230a84ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+/* application */
+.app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh}
+main{min-width:0}
+.side{background:var(--side);border-right:1px solid var(--border);display:flex;flex-direction:column;padding:16px 12px;gap:16px;position:sticky;top:0;height:100dvh}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px}
+.brand b{display:block;font-size:14px}
+.brand small{display:block;color:var(--mfg);font-size:12px}
+.nav{display:grid;gap:2px}
+.nav .g{font-size:12px;color:var(--mfg);padding:12px 10px 4px;font-weight:500}
+.nav a{display:flex;align-items:center;gap:10px;height:36px;padding:0 10px;border-radius:var(--r);color:var(--fg);text-decoration:none;font-weight:500}
+.nav a:hover{background:var(--acc)}
+.nav a[aria-current=page]{background:var(--acc)}
+.nav a .n{margin-left:auto;font-size:12px;color:var(--mfg)}
+.nav a svg,.btn svg{width:16px;height:16px;flex:none}
+.me{margin-top:auto;border-top:1px solid var(--border);padding:12px 8px 0;display:flex;align-items:center;gap:10px}
+.av{width:32px;height:32px;border-radius:50%;background:var(--muted);display:grid;place-items:center;font-weight:600;font-size:12px;flex:none;border:1px solid var(--border)}
+.me .who{min-width:0;flex:1}
+.me b,.me small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me small{color:var(--mfg);font-size:12px}
+main{padding:32px clamp(16px,4vw,48px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px;align-content:start;max-width:960px;width:100%}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.ph p{margin:4px 0 0;color:var(--mfg)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:16px}
+.stat{padding:16px 20px}
+.stat small{color:var(--mfg);display:block}
+.stat b{display:block;font-size:20px;margin-top:4px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.remote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.remote .btn{padding:0 8px}
+.remote .btn{height:56px}
+.perms{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+dialog{border:1px solid var(--border);border-radius:12px;padding:0;background:var(--card);color:var(--fg);width:min(560px,calc(100% - 32px));box-shadow:0 16px 48px rgb(0 0 0/.24)}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog form{display:grid}
+dialog header{padding:20px 24px 0} dialog header p{margin:4px 0 0;color:var(--mfg)}
+dialog .bd{padding:20px 24px;display:grid;gap:16px;max-height:65dvh;overflow:auto}
+dialog footer{padding:12px 24px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;align-items:center}
+dialog footer .msg{margin-right:auto}
+.toast{position:fixed;bottom:20px;right:20px;z-index:9;background:var(--pri);color:var(--pfg);padding:10px 16px;border-radius:var(--r);box-shadow:0 8px 24px rgb(0 0 0/.2);max-width:calc(100% - 40px)}
+.toast.err{background:var(--err);color:#fff}
+.sug{display:grid;gap:4px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.sug:last-child{border-bottom:0}
+.sug .row{justify-content:space-between}
+.tabs{display:none}
+@media (max-width:860px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .card>footer{flex-wrap:wrap}
+  .side{position:sticky;top:0;z-index:5;height:auto;flex-direction:row;align-items:center;padding:8px 12px;border-right:0;border-bottom:1px solid var(--border);overflow-x:auto;gap:4px}
+  .brand,.nav .g,.me .who{display:none}
+  .nav{display:flex;gap:4px}
+  .nav a{height:44px;white-space:nowrap}
+  .me{margin:0 0 0 auto;border:0;padding:0}
+  main{padding:20px 16px}
+  .grid2,.perms{grid-template-columns:1fr}
+  .btn{height:44px} .in{height:44px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+  <symbol id="i-nav" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></symbol>
+  <symbol id="i-set" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></symbol>
+  <symbol id="i-sug" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/></symbol>
+  <symbol id="i-log" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-prev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+  <symbol id="i-next" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3 14 9-14 9V3z"/></symbol>
+  <symbol id="i-reload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+</svg>
+
+<!-- connexion -->
+<div class="gate" id="gate" hidden>
+  <form class="card" id="login" autocomplete="on">
+    <header>
+      <div class="row" style="gap:12px;margin-bottom:16px"><div class="logo" role="img" aria-label="AFFIC"></div><div><h1 style="font-size:18px">AFFIC</h1><span class="muted">Télécommande de l’écran</span></div></div>
+      <p>Connecte-toi avec ton compte.</p>
+    </header>
+    <div class="bd">
+      <label class="f">Nom d’utilisateur<input class="in" name="u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label class="f">Mot de passe<input class="in" name="p" type="password" autocomplete="current-password" required></label>
+      <p class="msg err" id="login-m" role="alert" aria-live="polite"></p>
+      <button class="btn pri" type="submit">Se connecter</button>
+    </div>
+  </form>
+</div>
+
+<!-- changement de mot de passe obligatoire -->
+<div class="gate" id="chg" hidden>
+  <form class="card" id="chgf">
+    <header><h1 style="font-size:18px">Choisis ton mot de passe</h1><p>Ton compte a un mot de passe temporaire. Choisis-en un nouveau d’au moins 6 caractères.</p></header>
+    <div class="bd">
+      <input type="text" name="u" autocomplete="username" hidden>
+      <label class="f">Mot de passe actuel<input class="in" name="old" type="password" autocomplete="current-password" required></label>
+      <label class="f">Nouveau mot de passe<input class="in" name="nw" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label class="f">Confirme le nouveau mot de passe<input class="in" name="nw2" type="password" autocomplete="new-password" minlength="6" required></label>
+      <p class="msg err" id="chg-m" role="alert"></p>
+      <div class="row" style="justify-content:space-between"><button class="btn ghost" type="button" data-out>Se déconnecter</button><button class="btn pri" type="submit">Enregistrer</button></div>
+    </div>
+  </form>
+</div>
+
+<!-- application -->
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <div class="brand"><div class="logo" role="img" aria-label="AFFIC"></div><div><b>AFFIC</b><small>Télécommande de l’écran</small></div></div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+    <div class="me"><div class="av" id="me-av"></div><div class="who"><b id="me-n"></b><small id="me-r"></small></div><button class="btn ghost icon" data-out title="Se déconnecter" aria-label="Se déconnecter"><svg><use href="#i-out"/></svg></button></div>
+  </aside>
+  <main id="main">
+
+    <section data-v="etat" data-p="voir">
+      <div class="ph"><div><h2 style="font-size:22px">État de l’écran</h2><p id="seen">Demande de l’état à l’écran…</p></div><span class="badge" id="st-b"><span class="dot"></span><span id="st-t">Inconnu</span></span></div>
+      <div class="stats" style="margin-top:20px">
+        <div class="card stat"><small>Page affichée</small><b id="st-page">–</b></div>
+        <div class="card stat"><small>Défilement</small><b id="st-pause">–</b></div>
+        <div class="card stat"><small>Pages en rotation</small><b id="st-n">–</b></div>
+        <div class="card stat"><small>Version de l’écran</small><b id="st-v" style="font-size:15px">–</b></div>
+      </div>
+      <div class="card" style="margin-top:24px" data-p="naviguer">
+        <header><h3>Contrôle rapide</h3><p>Les commandes arrivent à l’écran en quelques secondes.</p></header>
+        <div class="bd">
+          <div class="remote">
+            <button class="btn" data-c="prev"><svg><use href="#i-prev"/></svg>Précédente</button>
+            <button class="btn" data-c="pause" id="b-pause"><svg><use href="#i-pause"/></svg>Pause</button>
+            <button class="btn" data-c="next">Suivante<svg><use href="#i-next"/></svg></button>
+          </div>
+          <div class="row"><label class="sr" for="go-p">Aller à la page</label><select class="in" id="go-p" style="flex:1;min-width:200px"></select><button class="btn pri" id="go">Afficher cette page</button></div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:24px" data-p="redemarrer">
+        <header><h3>Recharger l’écran</h3><p>Recharge la page de l’écran, comme une touche F5. Utile si l’affichage semble figé.</p></header>
+        <div class="bd"><div><button class="btn" data-c="reload" data-confirm="Recharger l’écran maintenant ?"><svg><use href="#i-reload"/></svg>Recharger</button></div></div>
+      </div>
+    </section>
+
+    <section data-v="annonce" data-p="annonce" hidden>
+      <div class="ph"><div><h2 style="font-size:22px">Message d’alerte</h2><p>Le bandeau affiché en haut de l’écran. Laisse vide pour l’enlever.</p></div></div>
+      <form class="card" id="notf" style="margin-top:20px">
+        <div class="bd"><label class="f">Message<textarea class="in" name="notice" maxlength="300" placeholder="Ex. : Panne réseau au centre administratif, on s’en occupe."></textarea><small><span id="not-n">0</span> / 300 caractères</small></label></div>
+        <footer><span class="msg" id="not-m"></span><button class="btn" type="button" id="not-clr">Enlever le message</button><button class="btn pri" type="submit">Publier</button></footer>
+      </form>
+    </section>
+
+    <section data-v="reglages" data-p="reglages" hidden>
+      <div class="ph"><div><h2 style="font-size:22px">Réglages de l’écran</h2><p>Seuls les champs que tu changes sont envoyés; le reste des réglages de l’écran ne bouge pas.</p></div></div>
+      <form class="card" id="setf" style="margin-top:20px">
+        <header><h3>Affichage</h3></header>
+        <div class="bd">
+          <div class="grid2">
+            <label class="f">Thème<select class="in" name="skin" id="s-skin"></select></label>
+            <label class="f">Mode<select class="in" name="mode"><option value="auto">Automatique (selon l’heure)</option><option value="os">Selon l’ordinateur</option><option value="dark">Sombre</option><option value="light">Clair</option></select></label>
+            <label class="f">Secondes par page<input class="in" name="seconds" type="number" min="5" max="600" step="1"></label>
+          </div>
+        </div>
+        <header style="border-top:1px solid var(--border);padding-top:20px"><h3>Pages en rotation</h3><p>Décoche une page pour la retirer de la rotation.</p></header>
+        <div class="bd"><div class="perms" id="s-pages"></div></div>
+        <header style="border-top:1px solid var(--border);padding-top:20px"><h3>Mode nuit</h3><p>Écran noir avec l’heure seulement.</p></header>
+        <div class="bd">
+          <label class="sw"><span>Activer le mode nuit</span><input type="checkbox" name="non"><span class="t"></span></label>
+          <label class="sw"><span>Toute la fin de semaine</span><input type="checkbox" name="nwe"><span class="t"></span></label>
+          <div class="grid2"><label class="f">De (heure)<input class="in" name="nfrom" type="number" min="0" max="23"></label><label class="f">À (heure)<input class="in" name="nto" type="number" min="0" max="23"></label></div>
+        </div>
+        <footer><span class="msg" id="set-m"></span><button class="btn" type="button" id="set-rl">Relire l’écran</button><button class="btn pri" type="submit">Enregistrer sur l’écran</button></footer>
+      </form>
+    </section>
+
+    <section data-v="suggestions" data-p="voir" hidden>
+      <div class="ph"><div><h2 style="font-size:22px">Suggestions</h2><p id="sug-sub">Propose une page ou un message. Une personne qui a le droit d’approuver décide.</p></div></div>
+      <form class="card" id="sugf" style="margin-top:20px" data-p="suggerer">
+        <header><h3>Nouvelle suggestion</h3></header>
+        <div class="bd">
+          <div class="grid2">
+            <label class="f">Type<select class="in" name="kind"><option value="page">Afficher une page</option><option value="annonce">Message d’alerte</option><option value="autre">Autre idée</option></select></label>
+            <label class="f" id="sug-pl">Page<select class="in" name="p" id="sug-p"></select></label>
+          </div>
+          <label class="f"><span id="sug-tl">Pourquoi ? (facultatif)</span><textarea class="in" name="text" maxlength="500"></textarea></label>
+        </div>
+        <footer><span class="msg" id="sug-m"></span><button class="btn pri" type="submit">Envoyer la suggestion</button></footer>
+      </form>
+      <div class="card" style="margin-top:24px">
+        <header class="row" style="justify-content:space-between"><h3 id="sug-lt">Suggestions</h3></header>
+        <div class="bd" style="padding:12px 0 0"><div id="sug-list"></div></div>
+      </div>
+    </section>
+
+    <section data-v="comptes" data-p="comptes" hidden>
+      <div class="ph"><div><h2 style="font-size:22px">Comptes</h2><p>Chaque compte a un rôle. Le rôle « Personnalisé » permet de choisir les droits un par un.</p></div><button class="btn pri" id="u-new"><svg><use href="#i-plus"/></svg>Nouveau compte</button></div>
+      <div class="card" style="margin-top:20px"><div class="tw" style="border:0"><table><thead><tr><th>Compte</th><th>Rôle</th><th>Dernière connexion</th><th>État</th><th><span class="sr">Actions</span></th></tr></thead><tbody id="u-list"></tbody></table></div></div>
+      <div class="card" style="margin-top:24px"><header><h3>Ce que chaque rôle peut faire</h3></header><div class="bd"><div class="tw"><table id="roles-t"></table></div></div></div>
+    </section>
+
+    <section data-v="journal" data-p="comptes" hidden>
+      <div class="ph"><div><h2 style="font-size:22px">Journal</h2><p>Les 300 dernières actions : connexions, commandes, réglages et changements de comptes.</p></div><button class="btn" id="log-rl"><svg><use href="#i-reload"/></svg>Actualiser</button></div>
+      <div class="card" style="margin-top:20px"><div class="tw" style="border:0"><table><thead><tr><th>Quand</th><th>Compte</th><th>Action</th><th>Détail</th></tr></thead><tbody id="log-list"></tbody></table></div></div>
+    </section>
+
+  </main>
+</div>
+
+<dialog id="udlg">
+  <form method="dialog" id="uf">
+    <header><h3 id="uf-t">Nouveau compte</h3><p id="uf-s"></p></header>
+    <div class="bd">
+      <div class="grid2">
+        <label class="f">Nom d’utilisateur<input class="in" name="u" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9._\-]{3,32}" required></label>
+        <label class="f">Nom complet<input class="in" name="name" maxlength="60"></label>
+      </div>
+      <label class="f"><span id="uf-pl">Mot de passe</span><input class="in" name="p" type="password" autocomplete="new-password" minlength="6"><small id="uf-ph">Au moins 6 caractères.</small></label>
+      <label class="sw" id="uf-mc"><span>Demander un nouveau mot de passe à la première connexion</span><input type="checkbox" name="mustChange"><span class="t"></span></label>
+      <label class="f">Rôle<select class="in" name="role" id="uf-role"></select></label>
+      <div class="perms" id="uf-perms"></div>
+      <label class="sw" id="uf-dis"><span>Compte désactivé</span><input type="checkbox" name="disabled"><span class="t"></span></label>
+    </div>
+    <footer><span class="msg err" id="uf-m"></span><button class="btn danger" type="button" id="uf-del">Supprimer</button><button class="btn" value="cancel" formnovalidate>Annuler</button><button class="btn pri" id="uf-ok" value="ok">Créer le compte</button></footer>
+  </form>
+</dialog>
+
+<script>
+'use strict';
+const THEMES = [["classique", "Classique"], ["hiver", "Hiver"], ["noel", "Noël"], ["nouvelan", "Nouvel An"], ["lunaire", "Nouvel An lunaire"], ["valentin", "Saint-Valentin"], ["patrick", "Saint-Patrick"], ["ramadan", "Ramadan et Aïd"], ["paques", "Pâques"], ["quebec", "Fête nationale"], ["canada", "Fête du Canada"], ["verite", "Vérité et réconciliation"], ["automne", "Action de grâce"], ["halloween", "Halloween"], ["souvenir", "Jour du Souvenir"], ["diwali", "Diwali"], ["recap", "Récap 2026"], ["relief", "Relief"], ["verre", "Verre"], ["affiche", "Affiche"], ["horizon", "Horizon"], ["gala", "Game Awards"], ["hanoukka", "Hanoukka"]];
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+let ME = null, PERMS = {}, ROLES = {}, STATE = null, poll = 0, view = 'etat';
+const can = p => !!ME && ME.perms.includes(p);
+
+async function call(path, body, method){
+  const r = await fetch('/api/' + path, { method: method || (body ? 'POST' : 'GET'), headers: body ? { 'Content-Type': 'application/json' } : {}, body: body ? JSON.stringify(body) : undefined, credentials: 'same-origin', cache: 'no-store' });
+  let j = {}; try { j = await r.json(); } catch(e) {}
+  if (r.status === 401 && path !== 'login') { show('gate'); throw new Error(j.error || 'Connexion requise'); }
+  if (j.mustChange) { show('chg'); }
+  if (!r.ok) throw new Error(j.error || ('Erreur ' + r.status));
+  return j;
+}
+let tT = 0;
+function toast(t, err){ let e = document.querySelector('.toast'); if (!e) { e = document.createElement('div'); e.className = 'toast'; e.setAttribute('role', 'status'); document.body.append(e); } e.textContent = t; e.classList.toggle('err', !!err); e.hidden = false; clearTimeout(tT); tT = setTimeout(() => e.hidden = true, 3500); }
+const ago = t => { if (!t) return 'jamais'; const s = Math.round((Date.now() - t) / 1000); if (s < 10) return 'à l’instant'; if (s < 60) return `il y a ${s} s`; if (s < 3600) return `il y a ${Math.round(s / 60)} min`; if (s < 86400) return `il y a ${Math.round(s / 3600)} h`; return new Date(t).toLocaleString('fr-CA', { dateStyle: 'medium', timeStyle: 'short' }); };
+const when = t => new Date(t).toLocaleString('fr-CA', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+
+function show(which){
+  for (const id of ['gate', 'chg', 'app']) $(id).hidden = id !== which;
+  if (which !== 'app') { clearInterval(poll); poll = 0; }
+  const f = which === 'gate' ? $('login').u : which === 'chg' ? $('chgf').old : null;
+  if (f) setTimeout(() => f.focus(), 30);
+}
+
+const VIEWS = [
+  ['etat', 'État et contrôle', 'i-home', 'voir'],
+  ['annonce', 'Message d’alerte', 'i-msg', 'annonce'],
+  ['reglages', 'Réglages', 'i-set', 'reglages'],
+  ['suggestions', 'Suggestions', 'i-sug', 'voir'],
+  ['comptes', 'Comptes', 'i-users', 'comptes'],
+  ['journal', 'Journal', 'i-log', 'comptes']
+];
+function buildNav(){
+  const nav = $('nav'); nav.innerHTML = '';
+  const groups = [['Écran', ['etat', 'annonce', 'reglages']], ['Équipe', ['suggestions']], ['Administration', ['comptes', 'journal']]];
+  for (const [g, ids] of groups) {
+    const vs = VIEWS.filter(v => ids.includes(v[0]) && can(v[3])); if (!vs.length) continue;
+    const h = document.createElement('div'); h.className = 'g'; h.textContent = g; nav.append(h);
+    for (const [id, n, ic] of vs) {
+      const a = document.createElement('a'); a.href = '#' + id; a.dataset.v = id;
+      a.innerHTML = `<svg aria-hidden="true"><use href="#${ic}"/></svg><span>${esc(n)}</span>${id === 'suggestions' ? '<span class="n" id="sug-n"></span>' : ''}`;
+      nav.append(a);
+    }
+  }
+  document.querySelectorAll('[data-p]').forEach(e => { if (e.tagName !== 'SECTION') e.hidden = !can(e.dataset.p); });
+}
+function go(v){
+  const ok = VIEWS.find(x => x[0] === v && can(x[3])); if (!ok) v = 'etat';
+  view = v;
+  document.querySelectorAll('main>section').forEach(s => s.hidden = s.dataset.v !== v);
+  document.querySelectorAll('#nav a').forEach(a => a.dataset.v === v ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  if (v === 'reglages') refresh(true);
+  if (v === 'suggestions') loadSug();
+  if (v === 'comptes') loadUsers();
+  if (v === 'journal') loadLog();
+}
+addEventListener('hashchange', () => go(location.hash.slice(1)));
+
+async function start(){
+  try {
+    const j = await call('me');
+    ME = j.me; PERMS = j.perms; ROLES = j.roles;
+    if (ME.mustChange) { $('chgf').u.value = ME.u; return show('chg'); }
+    // connecté : le relais sert maintenant la télécommande complète
+    return location.replace('/');
+    $('me-n').textContent = ME.name || ME.u; $('me-r').textContent = (ROLES[ME.role] || {}).n || ME.role;
+    $('me-av').textContent = (ME.name || ME.u).split(/\s+/).map(x => x[0]).join('').slice(0, 2).toUpperCase();
+    buildNav(); show('app'); go(location.hash.slice(1) || 'etat');
+    refresh(); setTimeout(refresh, 2500); clearInterval(poll); poll = setInterval(() => { if (!document.hidden) refresh(view === 'reglages'); }, 6000);
+    if (can('approuver')) loadSug(true);
+  } catch(e) { if ($('app').hidden && $('chg').hidden) show('gate'); }
+}
+
+$('login').addEventListener('submit', async ev => {
+  ev.preventDefault(); const f = ev.target, b = f.querySelector('button'); b.disabled = true; $('login-m').textContent = '';
+  try { await call('login', { u: f.u.value, p: f.p.value }); f.p.value = ''; await start(); }
+  catch(e) { $('login-m').textContent = e.message; f.p.select(); }
+  b.disabled = false;
+});
+$('chgf').addEventListener('submit', async ev => {
+  ev.preventDefault(); const f = ev.target; $('chg-m').textContent = '';
+  if (f.nw.value !== f.nw2.value) return $('chg-m').textContent = 'Les deux nouveaux mots de passe ne sont pas pareils.';
+  try { await call('password', { old: f.old.value, nw: f.nw.value }); f.reset(); toast('Mot de passe enregistré'); await start(); }
+  catch(e) { $('chg-m').textContent = e.message; }
+});
+document.addEventListener('click', async ev => {
+  if (ev.target.closest('[data-out]')) { try { await call('logout', {}); } catch(e) {} ME = null; show('gate'); }
+});
+
+// --- état ---
+function pageOptions(sel, pages, cur){
+  const v = cur != null ? cur : sel.value;
+  sel.innerHTML = pages.length ? pages.map(p => `<option${p === v ? ' selected' : ''}>${esc(p)}</option>`).join('') : '<option value="">(l’écran n’a pas encore répondu)</option>';
+}
+async function refresh(full){
+  try {
+    const s = await call('state' + (full ? '?full=1' : ''));
+    STATE = s;
+    const fresh = s.seen && Date.now() - s.seen < 90000;
+    $('st-b').className = 'badge ' + (fresh ? 'ok' : s.seen ? 'warn' : 'err');
+    $('st-t').textContent = fresh ? 'En ligne' : s.seen ? 'Pas de réponse récente' : 'Jamais vu';
+    $('seen').textContent = s.seen ? `Dernière réponse de l’écran ${ago(s.seen)}.` : 'L’écran n’a pas encore répondu. Il répond quand il est allumé et que sa télécommande est activée.';
+    $('st-page').textContent = s.page || '–'; $('st-page').title = s.page || '';
+    $('st-pause').textContent = s.seen ? (s.paused ? 'En pause' : 'En marche') : '–';
+    $('st-n').textContent = s.pages.length || '–';
+    $('st-v').textContent = s.version || '–';
+    $('b-pause').innerHTML = s.paused ? '<svg><use href="#i-play"/></svg>Reprendre' : '<svg><use href="#i-pause"/></svg>Pause';
+    if (document.activeElement !== $('go-p')) pageOptions($('go-p'), s.pages);
+    if (document.activeElement !== $('sug-p')) pageOptions($('sug-p'), s.pages);
+    if ('notice' in s && !$('notf').dataset.dirty) { $('notf').notice.value = s.notice; $('not-n').textContent = s.notice.length; }
+    if ('skin' in s && !$('setf').dataset.dirty) fillSettings(s);
+    if (full && 'skin' in s && !s.haveSettings) { clearTimeout(refresh.t); refresh.t = setTimeout(() => refresh(true), 2500); }
+  } catch(e) { $('st-t').textContent = 'Erreur'; $('seen').textContent = e.message; }
+}
+document.addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-c]'); if (!b) return;
+  if (b.dataset.confirm && !confirm(b.dataset.confirm)) return;
+  b.disabled = true;
+  try { await call('cmd', { c: b.dataset.c }); toast({ next: 'Page suivante envoyée', prev: 'Page précédente envoyée', pause: 'Pause / reprise envoyée', reload: 'Rechargement envoyé' }[b.dataset.c]); setTimeout(refresh, 2500); }
+  catch(e) { toast(e.message, true); }
+  b.disabled = false;
+});
+$('go').addEventListener('click', async () => {
+  const p = $('go-p').value; if (!p) return;
+  try { await call('cmd', { c: 'goto', p }); toast('Passage à « ' + p + ' »'); setTimeout(refresh, 2500); } catch(e) { toast(e.message, true); }
+});
+
+// --- message d'alerte ---
+const nf = $('notf');
+nf.notice.addEventListener('input', () => { nf.dataset.dirty = 1; $('not-n').textContent = nf.notice.value.length; });
+async function sendNotice(v){
+  $('not-m').className = 'msg'; $('not-m').textContent = 'Envoi…';
+  try { await call('notice', { notice: v }); delete nf.dataset.dirty; $('not-m').className = 'msg ok'; $('not-m').textContent = v ? 'Message publié sur l’écran.' : 'Message enlevé.'; }
+  catch(e) { $('not-m').className = 'msg err'; $('not-m').textContent = e.message; }
+}
+nf.addEventListener('submit', ev => { ev.preventDefault(); sendNotice(nf.notice.value.trim()); });
+$('not-clr').addEventListener('click', () => { nf.notice.value = ''; $('not-n').textContent = 0; sendNotice(''); });
+
+// --- réglages ---
+const sf = $('setf');
+$('s-skin').innerHTML = '<option value="auto">Automatique (selon la date)</option>' + THEMES.map(([id, n]) => `<option value="${id}">${esc(n)}</option>`).join('');
+function fillSettings(s){
+  if (!s.haveSettings) { $('set-m').className = 'msg'; $('set-m').textContent = 'En attente des réglages de l’écran…'; return; }
+  if (![...sf.skin.options].some(o => o.value === s.skin)) sf.skin.add(new Option(s.skin, s.skin));
+  sf.skin.value = s.skin; sf.mode.value = s.mode; sf.seconds.value = s.seconds;
+  $('s-pages').innerHTML = (s.order || []).map(p => `<label class="chk"><input type="checkbox" value="${esc(p)}"${(s.hidden || []).includes(p) ? '' : ' checked'}><span>${esc(p)}</span></label>`).join('') || '<p class="muted">Aucune page reçue.</p>';
+  const n = s.night || {}; sf.non.checked = !!n.on; sf.nwe.checked = !!n.weekend; sf.nfrom.value = n.from != null ? n.from : 20; sf.nto.value = n.to != null ? n.to : 6;
+  $('set-m').className = 'msg'; $('set-m').textContent = 'Réglages lus ' + ago(s.settingsAt) + '.';
+}
+sf.addEventListener('input', () => { sf.dataset.dirty = 1; $('set-m').className = 'msg'; $('set-m').textContent = 'Modifications non enregistrées'; });
+$('set-rl').addEventListener('click', () => { delete sf.dataset.dirty; refresh(true); });
+sf.addEventListener('submit', async ev => {
+  ev.preventDefault(); if (!STATE || !STATE.haveSettings) return;
+  const hidden = [...$('s-pages').querySelectorAll('input')].filter(i => !i.checked).map(i => i.value);
+  const body = { skin: sf.skin.value, mode: sf.mode.value, seconds: +sf.seconds.value, hidden, night: { on: sf.non.checked, weekend: sf.nwe.checked, from: +sf.nfrom.value, to: +sf.nto.value } };
+  $('set-m').className = 'msg'; $('set-m').textContent = 'Envoi…';
+  try { await call('settings', body); delete sf.dataset.dirty; $('set-m').className = 'msg ok'; $('set-m').textContent = 'Enregistré sur l’écran.'; }
+  catch(e) { $('set-m').className = 'msg err'; $('set-m').textContent = e.message; }
+});
+
+// --- suggestions ---
+const gf = $('sugf');
+function sugKind(){ const k = gf.kind.value; $('sug-pl').hidden = k !== 'page'; $('sug-tl').textContent = k === 'page' ? 'Pourquoi ? (facultatif)' : k === 'annonce' ? 'Texte du message proposé' : 'Ton idée'; gf.text.required = k !== 'page'; }
+gf.kind.addEventListener('change', sugKind); sugKind();
+gf.addEventListener('submit', async ev => {
+  ev.preventDefault(); $('sug-m').className = 'msg'; $('sug-m').textContent = 'Envoi…';
+  try { await call('suggestions', { kind: gf.kind.value, p: gf.p.value, text: gf.text.value }); gf.text.value = ''; $('sug-m').className = 'msg ok'; $('sug-m').textContent = 'Suggestion envoyée.'; loadSug(); }
+  catch(e) { $('sug-m').className = 'msg err'; $('sug-m').textContent = e.message; }
+});
+const SBADGE = { attente: ['warn', 'En attente'], 'approuvée': ['ok', 'Approuvée'], 'refusée': ['err', 'Refusée'] };
+async function loadSug(countOnly){
+  try {
+    const j = await call('suggestions'), wait = j.list.filter(x => x.status === 'attente').length;
+    const n = $('sug-n'); if (n) n.textContent = j.canReview && wait ? wait : '';
+    if (countOnly) return;
+    $('sug-lt').textContent = j.canReview ? 'Toutes les suggestions' : 'Mes suggestions';
+    $('sug-list').innerHTML = j.list.length ? j.list.map(x => `<div class="sug"><div class="row"><b>${x.kind === 'page' ? 'Afficher « ' + esc(x.p) + ' »' : x.kind === 'annonce' ? 'Message d’alerte' : 'Idée'}</b><span class="badge ${SBADGE[x.status][0]}"><span class="dot"></span>${SBADGE[x.status][1]}</span></div>${x.text ? `<div>${esc(x.text)}</div>` : ''}<small class="muted">${esc(x.by)} · ${when(x.at)}${x.by2 ? ` · ${x.status} par ${esc(x.by2)}` : ''}</small>${j.canReview && x.status === 'attente' ? `<div class="row" style="margin-top:6px"><button class="btn sm pri" data-s="${x.id}" data-a="approve">${x.kind === 'autre' ? 'Marquer comme retenue' : 'Approuver et appliquer'}</button><button class="btn sm" data-s="${x.id}" data-a="dismiss">Refuser</button></div>` : ''}</div>`).join('') : '<div class="empty">Aucune suggestion pour l’instant.</div>';
+  } catch(e) {}
+}
+$('sug-list').addEventListener('click', async ev => {
+  const b = ev.target.closest('[data-s]'); if (!b) return; b.disabled = true;
+  try { await call('suggestions/' + b.dataset.s, { action: b.dataset.a }); toast(b.dataset.a === 'approve' ? 'Suggestion approuvée' : 'Suggestion refusée'); }
+  catch(e) { toast(e.message, true); }
+  loadSug();
+});
+
+// --- comptes ---
+let USERS = [], editing = null;
+const uf = $('uf'), dlg = $('udlg');
+function rolesTable(){
+  const ids = Object.keys(ROLES).filter(r => r !== 'perso');
+  $('roles-t').innerHTML = `<thead><tr><th>Droit</th>${ids.map(r => `<th>${esc(ROLES[r].n)}</th>`).join('')}</tr></thead><tbody>${Object.entries(PERMS).map(([p, n]) => `<tr><td>${esc(n)}</td>${ids.map(r => `<td>${ROLES[r].p.includes(p) ? '<span style="color:var(--ok)">Oui</span>' : '<span class="muted">–</span>'}</td>`).join('')}</tr>`).join('')}</tbody>`;
+}
+async function loadUsers(){
+  rolesTable();
+  try {
+    USERS = (await call('users')).list;
+    $('u-list').innerHTML = USERS.map(x => `<tr><td><b>${esc(x.name || x.u)}</b><br><small class="muted">${esc(x.u)}</small></td><td>${esc((ROLES[x.role] || {}).n || x.role)}</td><td>${x.last ? ago(x.last) : '<span class="muted">jamais</span>'}</td><td>${x.disabled ? '<span class="badge err"><span class="dot"></span>Désactivé</span>' : x.mustChange ? '<span class="badge warn"><span class="dot"></span>Mot de passe temporaire</span>' : '<span class="badge ok"><span class="dot"></span>Actif</span>'}</td><td style="text-align:right"><button class="btn sm" data-u="${esc(x.u)}">Modifier</button></td></tr>`).join('');
+  } catch(e) { $('u-list').innerHTML = `<tr><td colspan="5" class="empty">${esc(e.message)}</td></tr>`; }
+}
+function permBoxes(sel){ $('uf-perms').innerHTML = Object.entries(PERMS).map(([p, n]) => `<label class="chk"><input type="checkbox" value="${p}"${sel.includes(p) ? ' checked' : ''}${p === 'voir' ? ' disabled' : ''}><span>${esc(n)}</span></label>`).join(''); }
+function syncRole(){ const r = uf.role.value; if (r !== 'perso') permBoxes(ROLES[r].p); $('uf-perms').querySelectorAll('input').forEach(i => { if (i.value !== 'voir') i.disabled = r !== 'perso'; }); }
+uf.role.addEventListener('change', syncRole);
+function openUser(x){
+  editing = x || null; uf.reset(); $('uf-m').textContent = '';
+  uf.role.innerHTML = Object.entries(ROLES).map(([id, r]) => `<option value="${id}">${esc(r.n)}</option>`).join('');
+  $('uf-t').textContent = x ? 'Modifier ' + (x.name || x.u) : 'Nouveau compte';
+  $('uf-s').textContent = x ? 'Laisse le mot de passe vide pour le garder.' : 'Donne le nom d’utilisateur et le mot de passe à la personne.';
+  uf.u.value = x ? x.u : ''; uf.u.readOnly = !!x; uf.name.value = x ? x.name : '';
+  uf.p.required = !x; $('uf-pl').textContent = x ? 'Nouveau mot de passe (facultatif)' : 'Mot de passe';
+  $('uf-mc').hidden = !!(x && x.u === ME.u); uf.mustChange.checked = !!(x && x.mustChange);
+  uf.role.value = x ? x.role : 'navigation'; permBoxes(x ? x.perms : ROLES.navigation.p); syncRole();
+  $('uf-dis').hidden = !x; uf.disabled.checked = !!(x && x.disabled);
+  $('uf-del').hidden = !x || x.u === ME.u; $('uf-ok').textContent = x ? 'Enregistrer' : 'Créer le compte';
+  dlg.showModal(); (x ? uf.name : uf.u).focus();
+}
+$('u-new').addEventListener('click', () => openUser());
+$('u-list').addEventListener('click', ev => { const b = ev.target.closest('[data-u]'); if (b) openUser(USERS.find(x => x.u === b.dataset.u)); });
+uf.addEventListener('submit', async ev => {
+  if (ev.submitter && ev.submitter.value === 'cancel') return;
+  ev.preventDefault();
+  const perms = [...$('uf-perms').querySelectorAll('input:checked')].map(i => i.value);
+  const body = { name: uf.name.value, role: uf.role.value, perms };
+  if (!$('uf-mc').hidden) body.mustChange = uf.mustChange.checked;
+  if (uf.p.value) body.p = uf.p.value;
+  try {
+    if (editing) { body.disabled = uf.disabled.checked; await call('users/' + encodeURIComponent(editing.u), body); }
+    else { body.u = uf.u.value; await call('users', body); }
+    dlg.close(); toast(editing ? 'Compte enregistré' : 'Compte créé'); loadUsers();
+  } catch(e) { $('uf-m').textContent = e.message; }
+});
+$('uf-del').addEventListener('click', async () => {
+  if (!editing || !confirm(`Supprimer le compte ${editing.u} ? Cette action est définitive.`)) return;
+  try { await call('users/' + encodeURIComponent(editing.u), null, 'DELETE'); dlg.close(); toast('Compte supprimé'); loadUsers(); }
+  catch(e) { $('uf-m').textContent = e.message; }
+});
+
+// --- journal ---
+async function loadLog(){
+  try {
+    const L = (await call('log')).list;
+    $('log-list').innerHTML = L.length ? L.map(x => `<tr><td style="white-space:nowrap">${when(x.t)}</td><td>${esc(x.u)}</td><td>${esc(x.a)}</td><td class="muted">${esc(x.d)}</td></tr>`).join('') : '<tr><td colspan="4" class="empty">Rien pour l’instant.</td></tr>';
+  } catch(e) { $('log-list').innerHTML = `<tr><td colspan="4" class="empty">${esc(e.message)}</td></tr>`; }
+}
+$('log-rl').addEventListener('click', loadLog);
+
+start();
+</script>
+</body>
+</html>
