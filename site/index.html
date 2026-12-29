@@ -40,7 +40,7 @@
       <div class="get"><a class="btn" href="setup/" data-fr="Préparer un écran">Set up a screen</a><a class="btn line" href="#open" data-fr="Ouvrir ma télécommande">Open my remote</a></div></div></div>
   <div class="try"><div class="tv" id="tv"><div style="background-image:url(img/home.webp)"></div></div>
     <div class="keys"><b data-fr="Page">Page</b>
-      <button type="button" data-go="Accueil" data-fr="Accueil">Home</button><button type="button" data-go="Météo" data-fr="Météo">Weather</button><button type="button" data-go="Calendrier" data-fr="Calendrier">Calendar</button><button type="button" data-go="Musique" data-fr="Musique">Music</button>
+      <button type="button" data-go="Accueil" data-fr="Accueil">Home</button><button type="button" data-go="Météo" data-fr="Météo">Weather</button><button type="button" data-go="Calendrier" data-fr="Calendrier">Calendar</button>
       <b data-fr="Thème">Theme</b>
       <button type="button" data-skin="classique" data-fr="Classique">Classic</button><button type="button" data-skin="relief">Relief</button><button type="button" data-skin="affiche" data-fr="Affiche">Poster</button><button type="button" data-skin="horizon">Horizon</button></div></div>
   <p class="fine" data-fr="C’est le vrai écran, dans votre navigateur. Essayez une page ou un thème.">This is the real screen, running in your browser. Try a page or a theme.</p>
@@ -70,7 +70,7 @@
 <script type="module">
 import { lang, t, onLang, liveScreen, relayUrl, savedRelay, saveRelay } from './common.js';
 const $ = s => document.querySelector(s);
-const settings = () => ({ name: '', lang, city: 'Montréal', lat: 45.5, lon: -73.57, tz: 'America/Toronto', skin, mode: skin === 'affiche' || skin === 'relief' ? 'light' : 'dark', snow: false, seconds: 25, night: { on: false, from: 20, to: 6, weekend: false } });
+const settings = () => ({ name: '', lang, city: 'Montréal', lat: 45.5, lon: -73.57, tz: 'America/Toronto', skin, mode: skin === 'affiche' || skin === 'relief' ? 'light' : 'dark', snow: false, seconds: 25, hidden: ['Musique', 'Horloges', 'Qualité de l’air', 'Éphéméride', 'Astuce TI', 'Prochain congé', 'Devises'], night: { on: false, from: 20, to: 6, weekend: false } });
 let skin = 'classique';
 const press = () => document.querySelectorAll('.keys button').forEach(b => b.setAttribute('aria-pressed', b.dataset.skin ? b.dataset.skin === skin : b.dataset.go === tv.page));
 const tv = liveScreen($('#tv'), settings(), press);
