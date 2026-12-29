@@ -167,12 +167,12 @@ dialog footer .msg{margin-right:auto}
 <!-- changement de mot de passe obligatoire -->
 <div class="gate" id="chg" hidden>
   <form class="card" id="chgf">
-    <header><h1 style="font-size:18px">Choisis ton mot de passe</h1><p>Ton compte a un mot de passe temporaire. Choisis-en un nouveau d’au moins 6 caractères.</p></header>
+    <header><h1 style="font-size:18px">Choisis ton mot de passe</h1><p>Ton compte a un mot de passe temporaire. Choisis-en un nouveau d’au moins 12 caractères.</p></header>
     <div class="bd">
       <input type="text" name="u" autocomplete="username" hidden>
       <label class="f">Mot de passe actuel<input class="in" name="old" type="password" autocomplete="current-password" required></label>
-      <label class="f">Nouveau mot de passe<input class="in" name="nw" type="password" autocomplete="new-password" minlength="6" required></label>
-      <label class="f">Confirme le nouveau mot de passe<input class="in" name="nw2" type="password" autocomplete="new-password" minlength="6" required></label>
+      <label class="f">Nouveau mot de passe<input class="in" name="nw" type="password" autocomplete="new-password" minlength="12" required></label>
+      <label class="f">Confirme le nouveau mot de passe<input class="in" name="nw2" type="password" autocomplete="new-password" minlength="12" required></label>
       <p class="msg err" id="chg-m" role="alert"></p>
       <div class="row" style="justify-content:space-between"><button class="btn ghost" type="button" data-out>Se déconnecter</button><button class="btn pri" type="submit">Enregistrer</button></div>
     </div>
@@ -285,7 +285,7 @@ dialog footer .msg{margin-right:auto}
         <label class="f">Nom d’utilisateur<input class="in" name="u" autocapitalize="none" spellcheck="false" pattern="[a-zA-Z0-9._\-]{3,32}" required></label>
         <label class="f">Nom complet<input class="in" name="name" maxlength="60"></label>
       </div>
-      <label class="f"><span id="uf-pl">Mot de passe</span><input class="in" name="p" type="password" autocomplete="new-password" minlength="6"><small id="uf-ph">Au moins 6 caractères.</small></label>
+      <label class="f"><span id="uf-pl">Mot de passe</span><input class="in" name="p" type="password" autocomplete="new-password" minlength="12"><small id="uf-ph">Au moins 12 caractères.</small></label>
       <label class="sw" id="uf-mc"><span>Demander un nouveau mot de passe à la première connexion</span><input type="checkbox" name="mustChange"><span class="t"></span></label>
       <label class="f">Rôle<select class="in" name="role" id="uf-role"></select></label>
       <div class="perms" id="uf-perms"></div>

@@ -85,7 +85,9 @@ async function feed(url, env){
     });
     const body = await r.arrayBuffer();
     if (body.byteLength > 5000000) return out({ error: 'réponse trop grosse' }, 502);
-    return new Response(body, { status: r.status, headers: { ...CORS, 'Content-Type': r.headers.get('Content-Type') || 'text/plain; charset=utf-8' } });
+    // toujours du texte, jamais une page : sinon un site externe pourrait s'exécuter à l'adresse du relais, avec la session de la personne connectée
+    const cs = (r.headers.get('Content-Type') || '').match(/charset=["']?([\w-]{1,20})/i);
+    return new Response(body, { status: r.status, headers: { ...CORS, 'Content-Type': 'text/plain; charset=' + (cs ? cs[1] : 'utf-8'), 'X-Content-Type-Options': 'nosniff', 'Content-Security-Policy': "default-src 'none'; sandbox; frame-ancestors 'none'" } });
   } catch(e) { return out({ error: 'source injoignable' }, 502); }
 }
 

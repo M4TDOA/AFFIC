@@ -18,7 +18,7 @@ const ACCT = '__sti_comptes__';
 // sel fixe et public pour le calcul « factice » quand un compte n'existe pas (même temps de réponse); ce n'est pas un secret
 const DUMMY_SALT = 'QUZGSUMtZmFjdGljZS0wMQ==';
 const PBKDF2_IT = 30000;
-const PW_MIN = 6;          // longueur minimale d'un mot de passe
+const PW_MIN = 12;         // longueur minimale d'un mot de passe
 // droits : chaque compte a une liste de droits; les rôles sont des préréglages que l'admin peut ajuster compte par compte
 const PERMS = {
   voir: 'Voir l’état de l’écran',
@@ -111,7 +111,7 @@ async function accounts(self, req){
     // premier démarrage : le premier administrateur vient des secrets ADMIN_USER et ADMIN_PASSWORD (il devra changer son mot de passe)
     const au = cleanU(env.ADMIN_USER), ap = String(env.ADMIN_PASSWORD || '');
     if (validU(au) && ap.length >= PW_MIN) await st.put({ acct: 1, ['u:' + au]: { u: au, name: '', role: 'admin', perms: ROLES.admin.p, pw: await hashPw(ap), created: now, mustChange: true } });
-    else if (path === '/api/login') return json({ error: 'Aucun compte encore. Règle les secrets ADMIN_USER et ADMIN_PASSWORD du Worker (voir le README), puis réessaie.' }, 503);
+    else if (path === '/api/login') return json({ error: 'Aucun compte encore. Règle les secrets ADMIN_USER et ADMIN_PASSWORD (12 caractères ou plus) du Worker (voir le README), puis réessaie.' }, 503);
   }
   const body = req.method === 'GET' ? {} : await req.json().catch(() => ({}));
   const log = async (u, a, d = '') => { const L = (await st.get('log')) || []; L.unshift({ t: now, u, a, d: String(d).slice(0, 200) }); await st.put('log', L.slice(0, 500)); };
