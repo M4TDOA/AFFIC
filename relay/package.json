@@ -1,0 +1,16 @@
+{
+  "name": "affic-relay",
+  "private": true,
+  "description": "Remote control for an AFFIC screen",
+  "scripts": { "deploy": "wrangler deploy", "dev": "wrangler dev" },
+  "devDependencies": { "wrangler": "^4.0.0" },
+  "cloudflare": {
+    "bindings": {
+      "RELAY_KEY": { "description": "Copy it from the AFFIC setup page" },
+      "SCREEN_CODE": { "description": "Copy it from the AFFIC setup page" },
+      "SCREEN_KEY": { "description": "Copy it from the AFFIC setup page" },
+      "ADMIN_USER": { "description": "The username you will sign in with" },
+      "ADMIN_PASSWORD": { "description": "A temporary password. You choose a new one the first time you sign in" }
+    }
+  }
+}

@@ -12,7 +12,7 @@ const ACCT = '__sti_comptes__';
 // Des secrets SCREEN_CODE / SCREEN_KEY réglés sur le relais ont priorité sur ces valeurs.
 // L'écran contrôlé et le premier compte administrateur viennent des secrets du Worker (rien n'est écrit dans le code) :
 //   SCREEN_CODE    code de l'écran (réglages de l'écran → Télécommande)
-//   SCREEN_KEY     clé de l'écran, calculée avec outils/cle-ecran.html à partir du code et du mot de passe de l'écran
+//   SCREEN_KEY     clé de l'écran, calculée par le site d’installation à partir du code et du mot de passe de l'écran
 //   ADMIN_USER     nom du premier administrateur (créé au premier démarrage seulement)
 //   ADMIN_PASSWORD son mot de passe de départ (il devra le changer à la première connexion); ce secret peut être effacé ensuite
 // sel fixe et public pour le calcul « factice » quand un compte n'existe pas (même temps de réponse); ce n'est pas un secret

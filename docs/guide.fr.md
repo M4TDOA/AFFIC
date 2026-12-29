@@ -1,4 +1,4 @@
-# AFFIC — Guide complet
+# AFFIC : guide complet
 
 AFFIC est un affichage mural pour un bureau, une entrée ou une salle d’équipe. C’est un seul fichier HTML qui roule en plein écran dans un navigateur et fait défiler des pages : l’heure et la météo, les nouvelles, les sports, la bourse, les pannes Internet, les jeux vidéo, la musique, le cinéma, un calendrier, vos annonces et des pages libres que vous dessinez vous-même. Une télécommande, facultative, permet de le changer à partir d’un autre ordinateur, grâce à un petit Worker Cloudflare appelé le **relais**.
 
@@ -9,9 +9,9 @@ Ce guide explique le fonctionnement de chaque morceau, l’installation, l’uti
 1. Le système en une minute
 2. Les quatre morceaux
 3. Notions de base : Cloudflare, Worker et Durable Object
-4. L’écran (`ecran/index.html`)
-5. La télécommande (`ecran/telecommande.html`)
-6. Le relais (`relais/worker.js`)
+4. L’écran
+5. La page d’installation
+6. Le relais
 7. Le site avec comptes
 8. Guides pas à pas
 9. Dépannage
@@ -23,19 +23,19 @@ Ce guide explique le fonctionnement de chaque morceau, l’installation, l’uti
 
 ## 1. Le système en une minute
 
-- L’**écran** est un ordinateur branché à une télé ou un moniteur. Il ouvre `index.html` dans un navigateur, en plein écran.
+- L’**écran** est un ordinateur branché à une télé ou un moniteur. Il ouvre votre `affic.html` dans un navigateur, en plein écran.
 - L’écran fonctionne **tout seul**. Sans relais, il affiche quand même toutes les pages qui n’ont pas besoin de clé.
 - Pour le contrôler d’ailleurs, vous déployez le **relais** sur Cloudflare (le forfait gratuit suffit). L’écran et la télécommande y déposent des messages chiffrés, comme dans une boîte aux lettres.
-- Vous contrôlez l’écran avec **`telecommande.html`** (une copie du fichier de l’écran ouverte en mode télécommande), ou avec le **site** servi par le relais, où chaque personne se connecte avec son compte et son rôle.
+- Vous contrôlez l’écran avec la **télécommande en ligne**, un site servi par votre relais, où chaque personne se connecte avec son compte et son rôle.
 
 ## 2. Les quatre morceaux
 
 | Morceau | Fichier | Où il roule | Ce qu’il fait |
 |---|---|---|---|
-| Écran | `ecran/index.html` | L’ordinateur d’affichage | Affiche les pages, écoute les commandes |
-| Télécommande | `ecran/telecommande.html` | N’importe quel ordinateur | Télécommande complète pour qui connaît le mot de passe de l’écran |
-| Relais | `relais/worker.js` | Cloudflare | Boîte aux lettres, lecteur de fils, site avec comptes |
-| Outils | `outils/` | Votre ordinateur | Envoyer une nouvelle version, calculer la clé de l’écran |
+| Page d’installation | [m4tdoa.github.io/AFFIC/setup](https://m4tdoa.github.io/AFFIC/setup/?lang=fr) | Votre navigateur | Prépare votre `affic.html` et les clés du relais |
+| Écran | `affic.html`, fait à partir de `screen/index.html` | L’ordinateur d’affichage | Affiche les pages, écoute les commandes |
+| Relais | `relay/worker.js` | Cloudflare | Boîte aux lettres, lecteur de fils, télécommande en ligne avec comptes |
+| Ligne de commande | `tools/push.mjs` | Votre ordinateur | Facultatif : envoyer des commandes et des mises à jour par script |
 
 ## 3. Notions de base : Cloudflare, Worker et Durable Object
 
@@ -49,7 +49,7 @@ Ce guide explique le fonctionnement de chaque morceau, l’installation, l’uti
 
 **Worker ou site web ?** Un site classique sert des fichiers identiques pour tout le monde. Un Worker exécute du code à chaque requête : il peut vérifier une session, un droit, garder des messages et refuser ce qui n’est pas permis. Le site d’AFFIC est servi par le Worker : toutes les vérifications se font sur le serveur.
 
-## 4. L’écran (`ecran/index.html`)
+## 4. L’écran
 
 ### Les pages
 
@@ -101,11 +101,15 @@ Dans la mémoire du navigateur de l’écran (`localStorage`, clé `sti-reglages
 
 Quand l’écran reçoit une nouvelle version, il la garde et recharge la page. Si elle **n’a pas fini de démarrer en 60 secondes**, il l’abandonne et revient à la version du fichier. L’historique des versions permet de revenir en arrière en un clic.
 
-## 5. La télécommande (`ecran/telecommande.html`)
+## 5. La page d’installation
 
-Le même fichier que l’écran, ouvert en mode télécommande. Elle montre tous les réglages de l’écran contrôlé, plus des commandes rapides (précédente, pause, suivante, recharger). Elle demande l’adresse et la clé du relais, le code et le mot de passe de l’écran. Gardez-la pour vous : elle contient les mêmes secrets que l’écran.
+Elle prépare votre `affic.html` dans votre navigateur. Votre mot de passe et vos clés ne sont pas envoyés.
 
-## 6. Le relais (`relais/worker.js`)
+Vos choix sont écrits sur une ligne au début du fichier, dans le bloc nommé `affic-setup`. L’écran les prend la première fois qu’il ouvre le fichier. Ensuite, les changements faits sur l’écran ou avec la télécommande l’emportent, jusqu’à ce que vous ouvriez un fichier où un choix a changé.
+
+Gardez une copie de `affic.html`. Ouvrez-la de nouveau sur la page d’installation pour la changer, ou pour obtenir la dernière version avec les mêmes réglages.
+
+## 6. Le relais
 
 ### Les routes
 
@@ -168,40 +172,45 @@ Ouvrez l’adresse du Worker. Connectez-vous avec votre nom d’utilisateur et v
 
 ## 8. Guides pas à pas
 
-### 8.1 Installer l’écran
+### 8.1 Préparer l’écran
 
-1. Téléchargez le dépôt.
-2. Ouvrez `ecran/index.html` dans un éditeur de texte et remplacez `changez-moi` sur la ligne `const PASSWORD` par votre propre mot de passe.
-3. Copiez le fichier sur l’ordinateur d’affichage et ouvrez-le dans Chrome ou Edge, en plein écran (mode kiosque : `msedge --kiosk "file:///C:/affic/index.html" --edge-kiosk-type=fullscreen`).
-4. Appuyez sur **P**, entrez le mot de passe et réglez au minimum : la langue, le nom de l’écran, la ville, la latitude et la longitude, le fuseau horaire.
-5. Choisissez vos pages, ajoutez vos fils RSS, puis **Enregistrer**.
+1. Ouvrez la [page d’installation](https://m4tdoa.github.io/AFFIC/setup/?lang=fr).
+2. Choisissez le nom, la ville, les pages, le thème et le mot de passe. L’aperçu montre le résultat.
+3. Ajoutez la télécommande (8.2), ou choisissez **Non, seulement l’écran**.
+4. Téléchargez `affic.html`.
 
-### 8.2 Déployer le relais
+### 8.2 Ajouter la télécommande
 
-Option A, avec Wrangler (recommandé) :
+1. Sur la page d’installation, appuyez sur **Déployer sur Cloudflare**. Connectez-vous ou créez un compte gratuit.
+2. Copiez les cinq valeurs dans les cases du même nom, puis lancez le déploiement.
+3. Collez l’adresse donnée par Cloudflare dans la page d’installation et appuyez sur **Vérifier**.
+
+Par la ligne de commande : téléchargez `affic-secrets.json` de la page d’installation, placez-le à côté de votre copie de ce dépôt, puis lancez :
 
 ```
-cd relais
+cd relay
 npx wrangler deploy
-npx wrangler secret put RELAY_KEY
-npx wrangler secret put ADMIN_USER
-npx wrangler secret put ADMIN_PASSWORD
+npx wrangler secret bulk ../../affic-secrets.json
 ```
 
-Option B, dans le tableau de bord Cloudflare : créez un Worker, collez le contenu de `relais/worker.js`, ajoutez une liaison Durable Object nommée `RELAY` pour la classe `Relay`, puis les secrets dans Settings → Variables and Secrets.
+Effacez ensuite `affic-secrets.json`.
 
-`RELAY_KEY` est une longue chaîne aléatoire de votre choix. `ADMIN_USER` et `ADMIN_PASSWORD` créent le premier administrateur, qui devra changer son mot de passe à la première connexion.
+| Valeur | Ce que c’est |
+|---|---|
+| `RELAY_KEY` | Garde les inconnus hors de la boîte aux lettres |
+| `SCREEN_CODE` | Le nom de la boîte aux lettres de l’écran |
+| `SCREEN_KEY` | Chiffre les commandes. Calculée à partir du mot de passe et du code de l’écran |
+| `ADMIN_USER`, `ADMIN_PASSWORD` | Le premier administrateur, qui choisit un nouveau mot de passe à la première connexion |
 
-### 8.3 Relier l’écran au relais
+### 8.3 Le mettre sur l’ordinateur du téléviseur
 
-Sur l’écran : **P** → Télécommande. Entrez l’adresse et la clé du relais, cochez **Accepter les commandes de la télécommande** et notez le code de l’écran. Enregistrez.
+Sous Windows, placez `affic.html` et `start-affic.cmd` (de la page d’installation) dans le même dossier et double-cliquez sur le lanceur. Pour l’ouvrir au démarrage, faites Windows + R, tapez `shell:startup`, et placez-y un raccourci vers le lanceur. Réglez la mise en veille à Jamais dans les options d’alimentation.
 
-### 8.4 Activer le site pour un écran
+Évitez l’option `--kiosk` d’Edge. Elle ouvre une session privée : l’écran oublie ses réglages chaque fois qu’il se ferme.
 
-Le site parle à un écran. Donnez deux autres secrets au relais :
+### 8.4 Se connecter à la télécommande
 
-- `SCREEN_CODE` : le code de l’écran de l’étape 8.3;
-- `SCREEN_KEY` : ouvrez `outils/cle-ecran.html` dans un navigateur, entrez le code et le mot de passe de l’écran, copiez le résultat.
+Ouvrez l’adresse du relais. Connectez-vous avec `ADMIN_USER` et `ADMIN_PASSWORD`, puis choisissez un nouveau mot de passe.
 
 ### 8.5 Créer un compte
 
@@ -213,16 +222,22 @@ Section **Message d’alerte**, écrivez le texte, **Publier**. Pour l’enlever
 
 ### 8.7 Mettre l’écran à jour
 
-À partir de la télécommande : section **Mise à jour**, choisissez le nouveau `index.html`, envoyez. Ou de votre ordinateur : `node outils/push.mjs push ecran/index.html` (le code de l’écran est lu dans `AFFIC_CODE` ou `outils/.code-ecran`).
+1. Sur la page d’installation, appuyez sur **Ouvrir mon fichier** et choisissez votre `affic.html`.
+2. Téléchargez-le de nouveau. C’est maintenant la dernière version.
+3. Dans la télécommande, ouvrez **Mise à jour**, choisissez le fichier et envoyez-le. Ou copiez-le sur l’ordinateur d’affichage.
 
-### 8.8 Reconstruire le relais après un changement
+Par script : `node tools/push.mjs push affic.html`.
+
+Pour mettre le relais à jour, déployez de nouveau le code le plus récent. Les comptes et les secrets restent.
+
+### 8.8 Changer le code
+
+Modifiez `screen/index.html`, `relay/src/` ou `docs/`, puis reconstruisez le relais :
 
 ```
-pip install markdown
-python3 relais/src/build.py
+pip install markdown==3.11
+python3 build.py
 ```
-
-Cela reconstruit `relais/worker.js` et `ecran/telecommande.html`, en retirant le mot de passe et les clés de la copie servie par le site. Déployez ensuite de nouveau.
 
 ## 9. Dépannage
 
@@ -250,16 +265,15 @@ Cela reconstruit `relais/worker.js` et `ecran/telecommande.html`, en retirant le
 
 ### Les règles à suivre
 
-- Ne partagez jamais `index.html` ni `telecommande.html` une fois votre mot de passe et vos clés dedans.
-- Ne versionnez jamais `outils/.code-ecran`, `.dev.vars` ni aucun secret.
+- Ne partagez et ne versionnez jamais `affic.html` ni `affic-secrets.json`. Ils contiennent votre mot de passe et vos clés.
 - Utilisez un long mot de passe pour l’écran et pour chaque compte.
 - Donnez à chaque personne le plus petit rôle dont elle a besoin.
 
 ### Si une clé ou un mot de passe a fui
 
-1. Changez le mot de passe de l’écran, puis le code de l’écran (section Télécommande).
-2. Changez `RELAY_KEY`, puis la clé sur l’écran.
-3. Recalculez et mettez à jour `SCREEN_CODE` et `SCREEN_KEY`.
+1. Préparez un nouvel écran sur la page d’installation. Il reçoit un nouveau mot de passe, un nouveau code et de nouvelles clés.
+2. Remplacez les valeurs dans Cloudflare, sous Settings, Variables and Secrets.
+3. Mettez le nouveau fichier sur l’ordinateur d’affichage.
 4. Déconnectez tout le monde et réinitialisez les comptes touchés.
 
 ## 11. Données gardées et durée

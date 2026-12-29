@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AFFIC setup</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Make your own AFFIC screen file and its remote, step by step, in your browser.">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../img/icon.png">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body>
+<header class="hero"><div class="in">
+  <nav><a class="home" href="../"><img src="../img/icon.png" width="34" height="34" alt="">AFFIC</a><a class="hide" href="https://github.com/M4TDOA/AFFIC">GitHub</a><button class="lang" type="button">FR</button></nav>
+  <div class="top"><h1 data-fr="Préparez votre écran">Set up your screen</h1>
+    <div class="again"><p data-fr="Déjà un fichier AFFIC? Ouvrez-le pour le changer ou le mettre à jour.">Already have an AFFIC file? Open it to change it or update it.</p><label class="btn line"><input type="file" id="old" accept=".html,text/html"><span data-fr="Ouvrir mon fichier">Open my file</span></label><p id="old-m" role="status"></p></div></div>
+</div></header>
+<main>
+<section class="band one"><div class="in cols"><form id="look" autocomplete="off">
+  <h2><i>1</i><span data-fr="Choisissez ce qui s’affiche">Choose what it shows</span></h2>
+  <div class="pair"><label><span data-fr="Nom de l’écran">Screen name</span><input id="name" maxlength="40" placeholder="Reception" data-fr-placeholder="Réception"></label>
+    <label><span data-fr="Langue">Language</span><select id="lang"><option value="auto" data-fr="Comme le navigateur">Same as the browser</option><option value="en">English</option><option value="fr">Français</option></select></label></div>
+  <div class="field"><label for="city" data-fr="Ville, pour la météo et l’heure">City, for the weather and the time</label><div class="row"><input id="city" type="search" placeholder="Montréal"><button class="btn dark" type="button" id="find" data-fr="Chercher">Search</button></div><div id="found" class="found"></div><p class="note" id="city-m" role="status"></p></div>
+  <fieldset><legend data-fr="Pages">Pages</legend><div class="checks" id="pages"></div><p class="note" id="pages-m"></p></fieldset>
+  <fieldset><legend data-fr="Thème">Theme</legend><div class="checks" id="themes"></div></fieldset>
+  <div class="pair"><label><span data-fr="Couleurs">Colours</span><select id="mode"><option value="dark" data-fr="Sombres">Dark</option><option value="light" data-fr="Claires">Light</option><option value="auto" data-fr="Claires le jour, sombres le soir">Light by day, dark in the evening</option></select></label>
+    <label><span data-fr="Durée de chaque page">Time on each page</span><select id="seconds"><option value="10">10 s</option><option value="15">15 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label></div>
+  <fieldset><legend data-fr="Repos de l’écran">Screen rest</legend>
+    <label class="tick"><input type="checkbox" id="night"><span data-fr="Écran noir avec l’heure, la nuit">Black screen with the time, at night</span></label>
+    <div class="row hours" id="hours"><label><span data-fr="De">From</span><select id="from"></select></label><label><span data-fr="À">To</span><select id="to"></select></label></div>
+    <label class="tick" id="weekend-l"><input type="checkbox" id="weekend"><span data-fr="Toute la fin de semaine aussi">All weekend too</span></label></fieldset>
+  <div class="field"><label for="feed" data-fr="Vos nouvelles locales (fil RSS, facultatif)">Your local news (RSS feed, optional)</label><div class="row"><input id="feed" type="url" inputmode="url" placeholder="https://example.com/rss.xml"><button class="btn dark" type="button" id="feed-add" data-fr="Ajouter">Add</button></div><div id="feeds" class="found"></div><p class="note" id="feed-m" role="status"></p></div>
+  <div class="pair"><label id="fk"><span data-fr="Clé Finnhub (bourse)">Finnhub key (stock market)</span><input id="finnhub" spellcheck="false"><a href="https://finnhub.io/register" target="_blank" rel="noopener" data-fr="Obtenir une clé gratuite">Get a free key</a></label>
+    <label id="tk"><span data-fr="Clé TMDB (films)">TMDB key (movies)</span><input id="tmdb" spellcheck="false"><a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener" data-fr="Obtenir une clé gratuite">Get a free key</a></label></div>
+  <div class="field"><label for="pw" data-fr="Mot de passe de l’écran">Screen password</label><div class="row"><input id="pw" spellcheck="false" maxlength="80"><button class="btn dark" type="button" id="pw-new" data-fr="Un autre">New one</button></div><p class="note" id="pw-m" data-fr="Il ouvre les réglages sur l’écran (touche P) et chiffre la télécommande. Notez-le.">It opens the settings on the screen (press P) and encrypts the remote. Write it down.</p></div>
+</form>
+<aside><div class="tv" id="tv"><div style="background-image:url(../img/home.webp)"></div></div><div class="row show"><label for="view" data-fr="Page affichée">Page shown</label><select id="view"></select></div><p class="note" data-fr="Aperçu en direct. Les nouvelles peuvent prendre un moment à arriver.">Live preview. News can take a moment to arrive.</p></aside></div></section>
+
+<section class="band rem" id="remote"><div class="in">
+  <h2><i>2</i><span data-fr="Ajoutez la télécommande">Add the remote</span></h2>
+  <p class="big" data-fr="Une page Web à vous, pour tout changer de partout. Elle vit sur un compte Cloudflare gratuit.">A web page of your own, to change everything from anywhere. It lives on a free Cloudflare account.</p>
+  <div class="checks pick"><label><input type="radio" name="rem" value="1"><span data-fr="Oui, avec une télécommande">Yes, add a remote</span></label><label><input type="radio" name="rem" value=""><span data-fr="Non, seulement l’écran">No, just the screen</span></label></div>
+  <ol class="sub" id="rem-steps">
+    <li><h3 data-fr="Ouvrez Cloudflare">Open Cloudflare</h3><p data-fr="Créez un compte gratuit ou connectez-vous, reliez GitHub, et gardez cet onglet ouvert.">Create a free account or sign in, connect GitHub, and keep this tab open.</p><a class="btn" id="deploy" target="_blank" rel="noopener" href="https://deploy.workers.cloudflare.com/?url=https://github.com/M4TDOA/AFFIC/tree/main/relay" data-fr="Déployer sur Cloudflare">Deploy to Cloudflare</a></li>
+    <li><h3 data-fr="Copiez ces cinq valeurs">Copy these five values</h3><p data-fr="Collez chacune dans la case du même nom, puis lancez le déploiement.">Paste each one in the box with the same name, then start the deployment.</p><dl id="vals"></dl><p class="note" id="vals-m" role="status"></p>
+      <details><summary data-fr="J’aime mieux la ligne de commande">I prefer the command line</summary><p data-fr="Il faut Node.js. Téléchargez les cinq valeurs dans un fichier, puis lancez ces commandes dans le même dossier. Effacez le fichier ensuite.">You need Node.js. Download the five values as a file, then run these commands in the same folder. Delete the file afterwards.</p><button class="btn line" type="button" id="secrets" data-fr="Télécharger affic-secrets.json">Download affic-secrets.json</button><pre><code>git clone https://github.com/M4TDOA/AFFIC
+cd AFFIC/relay
+npx wrangler deploy
+npx wrangler secret bulk ../../affic-secrets.json</code></pre></details></li>
+    <li><h3 data-fr="Collez l’adresse obtenue">Paste the address you get</h3><p data-fr="Cloudflare l’affiche à la fin. Elle finit par workers.dev.">Cloudflare shows it at the end. It ends in workers.dev.</p><form class="row" id="check"><input id="relay" inputmode="url" spellcheck="false" aria-label="Relay address" data-fr-aria-label="Adresse du relais" placeholder="affic-relay.your-name.workers.dev" data-fr-placeholder="affic-relay.votre-nom.workers.dev"><button class="btn" data-fr="Vérifier">Check</button></form><p class="state" id="relay-m" role="status"></p></li>
+  </ol></div></section>
+
+<section class="band wall"><div class="in">
+  <h2><i>3</i><span data-fr="Mettez-le au mur">Put it on the wall</span></h2>
+  <ol class="sub">
+    <li><h3 data-fr="Téléchargez votre écran">Download your screen</h3><p data-fr="Il contient votre mot de passe et vos clés. Ne le partagez pas.">It holds your password and keys. Do not share it.</p><button class="btn dark" type="button" id="save" data-fr="Télécharger affic.html">Download affic.html</button><p class="state" id="save-m" role="status"></p></li>
+    <li><h3 data-fr="Copiez-le sur l’ordinateur du téléviseur">Copy it to the TV’s computer</h3>
+      <div class="checks pick" id="os"><label><input type="radio" name="os" value="win"><span>Windows</span></label><label><input type="radio" name="os" value="mac"><span>Mac</span></label><label><input type="radio" name="os" value="linux"><span>Linux, Raspberry Pi</span></label></div>
+      <div data-os="win"><p data-fr="Mettez ce lanceur dans le même dossier que <b>affic.html</b>, puis double-cliquez dessus. Il ouvre l’écran en plein écran dans Edge ou Chrome. Windows peut vous avertir, car il vient d’Internet.">Put this launcher in the same folder as <b>affic.html</b>, then double-click it. It opens the screen full size in Edge or Chrome. Windows may warn you, because it came from the Internet.</p><button class="btn dark" type="button" id="cmd" data-fr="Télécharger start-affic.cmd">Download start-affic.cmd</button><p data-fr="Pour l’ouvrir au démarrage : touches <b>Windows + R</b>, tapez <code>shell:startup</code>, et placez-y un raccourci vers le lanceur. Dans les options d’alimentation, réglez la mise en veille à <b>Jamais</b>.">To open it at startup: press <b>Windows + R</b>, type <code>shell:startup</code>, and put a shortcut to the launcher there. In power settings, set sleep to <b>Never</b>.</p></div>
+      <div data-os="mac"><p data-fr="Mettez <b>affic.html</b> dans un dossier <b>affic</b> de votre dossier personnel, puis collez ceci dans Terminal. Il faut Google Chrome.">Put <b>affic.html</b> in a folder named <b>affic</b> in your home folder, then paste this in Terminal. You need Google Chrome.</p><pre><code>open -na "Google Chrome" --args --app="file://$HOME/affic/affic.html" --start-fullscreen --user-data-dir="$HOME/affic/profile"</code></pre></div>
+      <div data-os="linux"><p data-fr="Mettez <b>affic.html</b> dans un dossier <b>affic</b> de votre dossier personnel, puis lancez ceci. Le programme s’appelle parfois <code>chromium-browser</code>.">Put <b>affic.html</b> in a folder named <b>affic</b> in your home folder, then run this. The program is sometimes called <code>chromium-browser</code>.</p><pre><code>chromium --kiosk --user-data-dir="$HOME/affic/profile" "file://$HOME/affic/affic.html"</code></pre></div></li>
+    <li id="use"><h3 data-fr="Utilisez votre télécommande">Use your remote</h3><p id="use-t"></p><a class="btn dark" id="use-a" target="_blank" rel="noopener" data-fr="Ouvrir ma télécommande">Open my remote</a><p data-fr="Pour mettre l’écran à jour plus tard : revenez ici, ouvrez votre fichier, téléchargez-le à nouveau, puis envoyez-le dans la section Mise à jour de la télécommande.">To update the screen later: come back here, open your file, download it again, then send it from the Update section of the remote.</p></li>
+  </ol></div></section>
+</main>
+<footer><div class="in"><p data-fr="Tout est préparé dans votre navigateur. Seuls le nom de la ville cherchée et les demandes des pages de l’aperçu partent sur Internet.">Everything is made in your browser. Only the city you search for and what the preview’s pages load go over the Internet.</p><p><span data-fr="Fait par">Made by</span> <a href="https://github.com/M4TDOA">M4TDOA</a></p></div></footer>
+<script type="module" src="setup.js"></script>
+</body>
+</html>

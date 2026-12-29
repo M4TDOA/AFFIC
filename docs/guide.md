@@ -1,4 +1,4 @@
-# AFFIC — Complete guide
+# AFFIC: complete guide
 
 AFFIC is a wall display for an office, a lobby or a team room. It is one HTML file that runs full screen in a browser and rotates through pages: the time and weather, news, sports, markets, Internet outages, video games, music, movies, a calendar, your own announcements and free pages you design yourself. An optional remote control lets you change it from another computer, through a small Cloudflare Worker called the **relay**.
 
@@ -9,11 +9,11 @@ This guide explains how every piece works, how to install it, how to use it day 
 1. The system in one minute
 2. The four pieces
 3. Basics: Cloudflare, Workers and Durable Objects
-4. The screen (`ecran/index.html`)
-5. The remote (`ecran/telecommande.html`)
-6. The relay (`relais/worker.js`)
+4. The screen
+5. The setup page
+6. The relay
 7. The website with accounts
-8. Step-by-step guides
+8. Step by step
 9. Troubleshooting
 10. Security
 11. Data kept and for how long
@@ -23,19 +23,19 @@ This guide explains how every piece works, how to install it, how to use it day 
 
 ## 1. The system in one minute
 
-- The **screen** is a computer connected to a TV or monitor. It opens `index.html` in a browser, full screen.
+- The **screen** is a computer connected to a TV or monitor. It opens your `affic.html` in a browser, full screen.
 - The screen works **on its own**. Without a relay it still shows every page that does not need a key.
 - To control it from elsewhere, you deploy the **relay** on Cloudflare (free plan is enough). The screen and the remote leave encrypted messages in the relay, like a mailbox.
-- You control the screen with **`telecommande.html`** (a copy of the screen file opened in remote mode), or with the **website** served by the relay, where each person signs in with their own account and role.
+- You control the screen from the **online remote**, a website served by your relay, where each person signs in with their own account and role.
 
 ## 2. The four pieces
 
 | Piece | File | Where it runs | What it does |
 |---|---|---|---|
-| Screen | `ecran/index.html` | The display computer | Shows the pages, listens for commands |
-| Remote | `ecran/telecommande.html` | Any computer | Full remote for the person who knows the screen password |
-| Relay | `relais/worker.js` | Cloudflare | Mailbox between screen and remotes, feed reader, website with accounts |
-| Tools | `outils/` | Your computer | Push a new version, compute the screen key |
+| Setup page | [m4tdoa.github.io/AFFIC/setup](https://m4tdoa.github.io/AFFIC/setup/) | Your browser | Makes your `affic.html` and the relay's keys |
+| Screen | `affic.html`, made from `screen/index.html` | The display computer | Shows the pages, listens for commands |
+| Relay | `relay/worker.js` | Cloudflare | Mailbox between screen and remote, feed reader, online remote with accounts |
+| Command line | `tools/push.mjs` | Your computer | Optional: send commands and updates from a script |
 
 ## 3. Basics: Cloudflare, Workers and Durable Objects
 
@@ -49,7 +49,7 @@ This guide explains how every piece works, how to install it, how to use it day 
 
 **Worker or website?** A classic website serves files that are the same for everyone. A Worker runs code on each request: it can check a session, verify a permission, keep messages and refuse what is not allowed. AFFIC's website is served by the Worker, so every check happens on the server.
 
-## 4. The screen (`ecran/index.html`)
+## 4. The screen
 
 ### Pages
 
@@ -101,11 +101,15 @@ In the screen browser's storage (`localStorage`, key `sti-reglages`). A version 
 
 When the screen receives a new version, it keeps it and reloads. If the new version **has not finished starting within 60 seconds**, the screen drops it and returns to the version in the file. The version history lets you go back in one click.
 
-## 5. The remote (`ecran/telecommande.html`)
+## 5. The setup page
 
-The same file as the screen, opened in remote mode. It shows the full settings of the screen it controls, plus quick controls (previous, pause, next, reload). It needs the relay address, the relay key, the screen code and the screen password. Keep it to yourself: it holds the same secrets as the screen.
+The setup page builds your `affic.html` in your browser. Your password and keys are not uploaded.
 
-## 6. The relay (`relais/worker.js`)
+Your choices are written on one line near the top of the file, in the block named `affic-setup`. The screen takes them the first time it opens the file. After that, changes made on the screen or with the remote win, until you open a file where you changed a choice.
+
+Keep a copy of `affic.html`. Open it again on the setup page to change it, or to get the newest version with the same settings.
+
+## 6. The relay
 
 ### Routes
 
@@ -161,47 +165,52 @@ Open the Worker's address. Sign in with your username and password. A temporary 
 
 - **Status and control**: page shown, pause, next, reload.
 - **Alert message**: the banner at the top of the screen.
-- **Settings**: every screen setting, as in the remote.
+- **Settings**: every screen setting.
 - **Suggestions**: anyone with the permission can suggest a new page, an alert or an idea; for a new page, approvers show its progress (planned, in progress, done).
 - **Accounts**, **Log**, **Relay log** (administrators).
 - **Guide and info**: this guide, downloadable as a web page or Markdown.
 
-## 8. Step-by-step guides
+## 8. Step by step
 
-### 8.1 Install the screen
+### 8.1 Make your screen
 
-1. Download the repository.
-2. Open `ecran/index.html` in a text editor and replace `changez-moi` on the `const PASSWORD` line with your own password.
-3. Copy the file to the display computer and open it in Chrome or Edge, full screen (kiosk mode: `msedge --kiosk "file:///C:/affic/index.html" --edge-kiosk-type=fullscreen`).
-4. Press **P**, enter the password, and set at least: the language, the screen name, the city, the latitude and longitude, the time zone.
-5. Pick your pages and add your RSS feeds, then **Save**.
+1. Open the [setup page](https://m4tdoa.github.io/AFFIC/setup/).
+2. Choose the name, city, pages, theme and password. The preview shows the result.
+3. Add the remote (8.2), or choose **No, just the screen**.
+4. Download `affic.html`.
 
-### 8.2 Deploy the relay
+### 8.2 Add the remote
 
-Option A, with Wrangler (recommended):
+1. On the setup page, press **Deploy to Cloudflare**. Sign in or create a free account.
+2. Copy the five values from the setup page into the boxes with the same names, then deploy.
+3. Paste the address Cloudflare gives you into the setup page and press **Check**.
+
+With the command line instead, download `affic-secrets.json` from the setup page, put it beside your copy of this repository, then run:
 
 ```
-cd relais
+cd relay
 npx wrangler deploy
-npx wrangler secret put RELAY_KEY
-npx wrangler secret put ADMIN_USER
-npx wrangler secret put ADMIN_PASSWORD
+npx wrangler secret bulk ../../affic-secrets.json
 ```
 
-Option B, in the Cloudflare dashboard: create a Worker, paste the content of `relais/worker.js`, add a Durable Object binding named `RELAY` for the class `Relay`, then add the secrets under Settings → Variables and Secrets.
+Delete `affic-secrets.json` afterwards.
 
-`RELAY_KEY` is a long random string you choose. `ADMIN_USER` and `ADMIN_PASSWORD` create the first administrator; that person must change the password at first sign-in.
+| Value | What it is |
+|---|---|
+| `RELAY_KEY` | Keeps strangers out of the mailbox |
+| `SCREEN_CODE` | The name of the screen's mailbox |
+| `SCREEN_KEY` | Encrypts commands. Calculated from the screen password and code |
+| `ADMIN_USER`, `ADMIN_PASSWORD` | The first administrator, who picks a new password at first sign-in |
 
-### 8.3 Connect the screen to the relay
+### 8.3 Put it on the TV's computer
 
-On the screen: **P** → Remote. Enter the relay address and key, check **Accept commands from the remote**, and note the screen code. Save.
+On Windows, put `affic.html` and `start-affic.cmd` (from the setup page) in the same folder and double-click the launcher. To open it at startup, press Windows + R, type `shell:startup`, and put a shortcut to the launcher there. Set sleep to Never in the power settings.
 
-### 8.4 Turn on the website for a screen
+Avoid Edge's `--kiosk` option. It runs a private session, so the screen forgets its settings each time it closes.
 
-The website talks to one screen. Give the relay two more secrets:
+### 8.4 Sign in to the remote
 
-- `SCREEN_CODE`: the screen code from step 8.3;
-- `SCREEN_KEY`: open `outils/cle-ecran.html` in a browser, enter the screen code and the screen password, and copy the result.
+Open the relay's address. Sign in with `ADMIN_USER` and `ADMIN_PASSWORD`, then choose a new password.
 
 ### 8.5 Create an account
 
@@ -213,16 +222,22 @@ Administrator → **Accounts** → New account. Choose a username, a temporary p
 
 ### 8.7 Update the screen
 
-From the remote: **Update** section, choose the new `index.html`, send it. Or from your computer: `node outils/push.mjs push ecran/index.html` (the screen code is read from `AFFIC_CODE` or `outils/.code-ecran`).
+1. On the setup page, press **Open my file** and choose your `affic.html`.
+2. Download it again. It is now the newest version.
+3. In the remote, open **Update**, choose the file and send it. Or copy it to the display computer.
 
-### 8.8 Rebuild the relay after a change
+From a script: `node tools/push.mjs push affic.html`.
+
+To update the relay, deploy the newest code again. The accounts and secrets stay.
+
+### 8.8 Change the code
+
+Edit `screen/index.html`, `relay/src/` or `docs/`, then rebuild the relay:
 
 ```
-pip install markdown
-python3 relais/src/build.py
+pip install markdown==3.11
+python3 build.py
 ```
-
-This rebuilds `relais/worker.js` and `ecran/telecommande.html`, removing the password and keys from the copy served by the website. Then deploy again.
 
 ## 9. Troubleshooting
 
@@ -250,16 +265,15 @@ This rebuilds `relais/worker.js` and `ecran/telecommande.html`, removing the pas
 
 ### Rules to follow
 
-- Never share `index.html` or `telecommande.html` once your password and keys are in them.
-- Never commit `outils/.code-ecran`, `.dev.vars` or any secret.
+- Never share or commit `affic.html` or `affic-secrets.json`. They hold your password and keys.
 - Use a long password for the screen and for each account.
 - Give each person the smallest role they need.
 
 ### If a key or a password leaked
 
-1. Change the screen password, then the screen code (Remote section).
-2. Change `RELAY_KEY`, then the key on the screen.
-3. Recompute and update `SCREEN_CODE` and `SCREEN_KEY`.
+1. Make a new screen on the setup page. It gets a new password, code and keys.
+2. Replace the values in Cloudflare, under Settings, Variables and Secrets.
+3. Put the new file on the display computer.
 4. Sign everyone out and reset the affected accounts.
 
 ## 11. Data kept and for how long

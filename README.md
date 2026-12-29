@@ -1,98 +1,63 @@
-# AFFIC
+<p align="center"><img src="site/img/icon.png" width="96" alt=""></p>
+<h1 align="center">AFFIC</h1>
+<p align="center">A free wall display for offices, lobbies and team rooms.<br>One file on the TV, and a remote you open from anywhere.</p>
+<p align="center"><a href="https://m4tdoa.github.io/AFFIC/setup/"><b>Set up a screen</b></a> &nbsp; <a href="https://m4tdoa.github.io/AFFIC/"><b>Website</b></a> &nbsp; <a href="#français"><b>Français</b></a></p>
 
-**A wall display for offices, lobbies and team rooms, in one HTML file.**
-English · [Français](#français)
+![Home page](site/img/home.webp)
 
-AFFIC runs full screen in a browser and rotates through pages: time and weather, news, sports, markets, Internet outages, video games, music, movies, a calendar, your own announcements and free pages you design in a built-in visual editor. An optional remote control, backed by a small Cloudflare Worker, lets you change it from anywhere, with accounts and roles.
+## What it does
 
-- One file for the screen: no server, no build step, no install.
-- English and French interface (automatic, or chosen in the settings).
-- No local feeds or location by default: you add yours.
-- End-to-end encrypted remote control. The relay never sees your commands.
-- Accounts with roles (viewer, suggestions, navigation, content, full control, admin, custom), checked on the server.
-- Seasonal themes, night mode, burn-in protection, safe updates with automatic rollback.
+- **About twenty pages.** Weather, news from any RSS feed, sports, Internet outages, music, movies, a calendar and more. Keep the ones you need.
+- **Your own messages.** Announcements, an alert banner, birthdays and events, or a page you draw in the visual editor.
+- **A remote from anywhere.** A web page of your own on a free Cloudflare account, with encrypted commands.
+- **An account for each person.** Choose who can suggest, change pages or manage everything.
+- **Made to stay on.** Night mode, burn-in protection, and updates that undo themselves if they fail to start.
+- **English and French.** With themes that follow the seasons and holidays.
 
-## Quick start
+| Weather | Announcement |
+| --- | --- |
+| ![Weather](site/img/weather.webp) | ![Announcement](site/img/message.webp) |
+| **Poster theme** | **Remote** |
+| ![Poster theme](site/img/theme.webp) | ![Remote](site/img/remote.webp) |
 
-1. Download this repository.
-2. Open `ecran/index.html` in a text editor. On the line `const PASSWORD = 'changez-moi';`, replace `changez-moi` with your own password.
-3. Open the file in Chrome or Edge on the display computer, full screen:
-   ```
-   msedge --kiosk "file:///C:/affic/index.html" --edge-kiosk-type=fullscreen
-   ```
-4. Press **P**, enter your password, and set the language, screen name, city, latitude, longitude and time zone. Pick your pages, add your RSS feeds, then **Save**.
+## Set it up
 
-That's it for a standalone screen. Weather pages appear once a latitude and longitude are set.
+1. Open the [setup page](https://m4tdoa.github.io/AFFIC/setup/) and choose what the screen shows.
+2. Add the remote if you want one. The page makes the keys, you paste them into Cloudflare.
+3. Download `affic.html` and open it on the TV's computer.
 
-## Remote control (optional)
+> **Keep `affic.html` to yourself.** It holds your password and keys. It is made in your browser and is not uploaded.
 
-The remote needs the relay, a Cloudflare Worker (the free plan is enough).
+## Good to know
 
-```
-cd relais
-npx wrangler deploy
-npx wrangler secret put RELAY_KEY        # a long random string
-npx wrangler secret put ADMIN_USER       # first administrator
-npx wrangler secret put ADMIN_PASSWORD   # temporary, changed at first sign-in
-```
+- The stock market page needs a free [Finnhub](https://finnhub.io) key, and movies need a free [TMDB](https://www.themoviedb.org/settings/api) key (non-commercial).
+- The remote uses a `workers.dev` address, which some work and school networks block.
+- Avoid Edge's `--kiosk` option: it runs a private session and forgets the settings. The launcher from the setup page does not use it.
 
-Then on the screen: **P** → Remote → relay address and key, check **Accept commands**, note the screen code, save.
+The [full guide](docs/guide.md) explains every part. Security notes are in [SECURITY.md](SECURITY.md).
 
-Control it with:
+## How it is built
 
-- `ecran/telecommande.html`: full remote for whoever knows the screen password;
-- the relay's address in a browser: the website with accounts. It needs two more secrets, `SCREEN_CODE` (the screen code) and `SCREEN_KEY` (compute it with `outils/cle-ecran.html`).
+| Folder | What is in it |
+| --- | --- |
+| `screen/` | The screen: one HTML file, no dependencies to install |
+| `relay/` | The Cloudflare Worker: mailbox, feed reader, online remote and accounts |
+| `site/` | The website and the setup page |
+| `docs/` | The guide, in English and French |
+| `tools/` | `push.mjs`, to control a screen from a script |
 
-Full instructions: [docs/guide.md](docs/guide.md).
-
-## Optional API keys
-
-| Page | Service | Where to put it |
-|---|---|---|
-| Traffic, trips | [TomTom](https://developer.tomtom.com) | Settings → Access keys |
-| Stock market | [Finnhub](https://finnhub.io) | Settings → Access keys |
-| Movies | [TMDB](https://www.themoviedb.org/settings/api) (non-commercial) | Settings → Access keys |
-
-## Repository layout
-
-```
-ecran/index.html          the screen (open it in a browser)
-ecran/telecommande.html   the remote (generated from index.html)
-relais/worker.js          the Cloudflare Worker (generated)
-relais/wrangler.toml      Worker configuration
-relais/src/               relay sources and build script
-outils/push.mjs           push a new version to a screen
-outils/cle-ecran.html     compute SCREEN_KEY in your browser
-docs/                     complete guide (English and French)
-```
-
-After changing `ecran/index.html` or `relais/src/`, rebuild with `pip install markdown && python3 relais/src/build.py`.
-
-## Security
-
-Never share `index.html` or `telecommande.html` once your password and keys are in them. See [SECURITY.md](SECURITY.md).
-
-## License
-
-[MIT](LICENSE)
-
----
+After changing `screen/`, `relay/src/` or `docs/`, rebuild the relay with `pip install markdown==3.11 && python3 build.py`.
 
 ## Français
 
-**Un affichage mural pour bureaux, entrées et salles d’équipe, en un seul fichier HTML.**
+AFFIC est un écran mural gratuit pour les bureaux, les entrées et les salles d’équipe : un seul fichier sur l’ordinateur du téléviseur, et une télécommande à ouvrir de partout.
 
-AFFIC roule en plein écran dans un navigateur et fait défiler des pages : heure et météo, nouvelles, sports, bourse, pannes Internet, jeux vidéo, musique, cinéma, calendrier, vos annonces et des pages libres faites dans l’éditeur visuel. Une télécommande facultative, appuyée sur un petit Worker Cloudflare, permet de le changer de partout, avec des comptes et des rôles.
+1. Ouvrez la [page d’installation](https://m4tdoa.github.io/AFFIC/setup/?lang=fr) et choisissez ce que l’écran affiche.
+2. Ajoutez la télécommande si vous en voulez une. La page prépare les clés, vous les collez dans Cloudflare.
+3. Téléchargez `affic.html` et ouvrez-le sur l’ordinateur du téléviseur. Ne le partagez pas : il contient votre mot de passe et vos clés.
 
-### Démarrage rapide
+Tout est expliqué dans le [guide complet](docs/guide.fr.md).
 
-1. Téléchargez ce dépôt.
-2. Ouvrez `ecran/index.html` dans un éditeur de texte. Sur la ligne `const PASSWORD = 'changez-moi';`, remplacez `changez-moi` par votre mot de passe.
-3. Ouvrez le fichier dans Chrome ou Edge sur l’ordinateur d’affichage, en plein écran (mode kiosque).
-4. Appuyez sur **P**, entrez le mot de passe, réglez la langue, le nom de l’écran, la ville, la latitude, la longitude et le fuseau horaire. Choisissez vos pages, ajoutez vos fils RSS, puis **Enregistrer**.
+## Credits
 
-### Télécommande (facultative)
-
-Déployez le relais (`cd relais && npx wrangler deploy`), ajoutez les secrets `RELAY_KEY`, `ADMIN_USER` et `ADMIN_PASSWORD`, puis sur l’écran : **P** → Télécommande → adresse et clé du relais, cochez **Accepter les commandes**. Pour le site avec comptes, ajoutez aussi `SCREEN_CODE` et `SCREEN_KEY` (calculée avec `outils/cle-ecran.html`).
-
-Guide complet : [docs/guide.fr.md](docs/guide.fr.md).
+Made by [M4TDOA](https://github.com/M4TDOA), under the [MIT licence](LICENSE). The website uses the Archivo typeface ([OFL](site/fonts/OFL.txt)). Weather by [Open-Meteo](https://open-meteo.com).
