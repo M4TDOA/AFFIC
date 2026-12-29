@@ -6,15 +6,16 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <title>AFFIC</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Crect x='6.5' y='8.5' width='19' height='13' rx='2.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M12.5 25.5h7M16 21.5v4' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M10.5 13h7M10.5 17h11' stroke='%230a84ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c3f31'/%3E%3Crect x='5' y='7' width='22' height='15' rx='1.5' fill='%23f2efe4'/%3E%3Cpath d='M5 18.5h13V22H5z' fill='%23e4572f'/%3E%3Cpath d='M11 26h10' stroke='%23f2efe4' stroke-width='2.4'/%3E%3C/svg%3E">
 <style>
+@font-face{font-family:Archivo;src:url(data:font/woff2;base64,@@FONT@@) format("woff2");font-weight:100 900;font-stretch:62% 125%}
 :root{color-scheme:light dark;
-  --bg:light-dark(#fff,#0a0a0b);--fg:light-dark(#0a0a0b,#fafafa);--card:light-dark(#fff,#111113);--side:light-dark(#fafafa,#0d0d0f);
-  --muted:light-dark(#f4f4f5,#1c1c1f);--mfg:light-dark(#71717a,#a1a1aa);--border:light-dark(#e4e4e7,#27272a);--input:light-dark(#d4d4d8,#3f3f46);
-  --pri:light-dark(#18181b,#fafafa);--pfg:light-dark(#fafafa,#18181b);--ring:light-dark(#a1a1aa,#71717a);--acc:light-dark(#f4f4f5,#27272a);
-  --ok:light-dark(#15803d,#4ade80);--err:light-dark(#dc2626,#f87171);--warn:light-dark(#b45309,#fbbf24);--r:8px}
+  --bg:light-dark(#fff,#10222d);--fg:light-dark(#15313f,#f2efe4);--card:light-dark(#fff,#16303f);--side:light-dark(#e3e9ea,#133041);
+  --muted:light-dark(#eef2f2,#1d3c4e);--mfg:light-dark(#4e6672,#a9c0ca);--border:light-dark(#cfd9dc,#2b4f63);--input:light-dark(#a9bac1,#3d6479);
+  --pri:light-dark(#1b3f55,#f2efe4);--pfg:light-dark(#f2efe4,#15313f);--ring:light-dark(#c4553a,#e8795a);--acc:light-dark(#d5dfe1,#26506a);
+  --ok:light-dark(#1f6b45,#7fc79f);--err:light-dark(#9c2015,#ff9a86);--warn:light-dark(#8a5a00,#f0b429);--r:6px}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 Archivo,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.01em}
@@ -66,9 +67,11 @@ tr:last-child td{border-bottom:0}
 .tw{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r)}
 .empty{padding:24px;text-align:center;color:var(--mfg)}
 /* connexion */
-.gate{min-height:100dvh;display:grid;place-items:center;padding:24px}
-.gate .card{width:min(400px,100%)}
-.logo{width:40px;height:40px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Crect x='6.5' y='8.5' width='19' height='13' rx='2.5' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Cpath d='M12.5 25.5h7M16 21.5v4' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M10.5 13h7M10.5 17h11' stroke='%230a84ff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat}
+.gate{background:#1b3f55;min-height:100dvh;display:grid;place-items:center;padding:24px}
+.gate .card{width:min(420px,100%);border:0;border-radius:12px;box-shadow:0 26px 60px -18px #04121a8c}
+.gate h1{font-weight:760;font-stretch:118%;font-size:24px!important}
+.gate .btn,.gate .in{min-height:46px}
+.logo{width:40px;height:40px;flex:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231c3f31'/%3E%3Crect x='5' y='7' width='22' height='15' rx='1.5' fill='%23f2efe4'/%3E%3Cpath d='M5 18.5h13V22H5z' fill='%23e4572f'/%3E%3Cpath d='M11 26h10' stroke='%23f2efe4' stroke-width='2.4'/%3E%3C/svg%3E") center/100% no-repeat}
 /* application */
 .app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100dvh}
 main{min-width:0}

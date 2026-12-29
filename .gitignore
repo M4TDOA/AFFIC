@@ -1,6 +1,10 @@
-outils/.code-ecran
+# Your own configured files hold your password and keys: never commit them
+affic.html
+affic-remote.html
+affic-secrets.json
+tools/.screen-code
 .dev.vars
 .wrangler/
 node_modules/
 __pycache__/
-*.local.html
+_site/

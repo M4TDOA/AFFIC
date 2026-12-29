@@ -7,7 +7,7 @@ Please open a private security advisory on GitHub (Security → Report a vulnera
 ## How AFFIC protects you
 
 - **Encrypted commands.** Every command and answer between a remote and the screen is encrypted in the browser with AES-GCM 256. The key comes from the screen password and the screen code (PBKDF2-SHA-256, 150,000 iterations). The relay only stores ciphertext.
-- **No secrets in the code.** The relay key, the screen code and key, and the first administrator come from Worker secrets. The page served by the relay is built without the screen password or any API key; the build fails if one remains.
+- **No secrets in the code.** The relay key, the screen code and key, and the first administrator come from Worker secrets. The public screen file is empty of settings, and the build fails if a password or key is left in it.
 - **Passwords.** Accounts are stored as salted PBKDF2-SHA-256 hashes, never in plain text. Sessions are stored as SHA-256 hashes.
 - **Sessions.** 32 random bytes, `HttpOnly; Secure; SameSite=Strict` cookie, 12 hours. A new session at every sign-in; other sessions close when the password, status or permissions change. Administrators can sign everyone out.
 - **Sign-in.** Same message and same work whether the account exists or not, constant-time comparisons, lockout for 15 minutes after 5 failures per account or 20 per address.
@@ -18,17 +18,17 @@ Please open a private security advisory on GitHub (Security → Report a vulnera
 - **Feed proxy.** `/f` accepts only `http:` and `https:`, needs the relay key and refuses answers above 5 MB.
 - **Logs.** Sign-ins, denials, account changes, commands, settings and updates are logged; passwords, tokens, keys and message content never are. The relay log is erased after 30 days.
 - **Updates.** A pushed version is encrypted, its scripts are syntax-checked before sending, and the screen rolls back by itself if the new version doesn't start within 60 seconds.
+- **Setup page.** Your file and keys are made in your browser and are not uploaded. A draft stays in that tab until you close it.
 
 ## What you must do
 
-- Change `PASSWORD` in `ecran/index.html` before installing a screen.
-- Never share or commit `index.html` or `telecommande.html` once your password and keys are in them.
-- Never commit `outils/.code-ecran`, `.dev.vars` or any secret.
+- Never share or commit `affic.html` or `affic-secrets.json`. They hold your password and keys.
+- Delete `affic-secrets.json` once the relay has its secrets.
 - Use long passwords and give each person the smallest role they need.
 
 ## If something leaked
 
-1. Change the screen password, then the screen code.
-2. Change `RELAY_KEY`, then the key on the screen.
-3. Recompute `SCREEN_KEY` and update `SCREEN_CODE` and `SCREEN_KEY`.
+1. Make a new screen on the [setup page](https://m4tdoa.github.io/AFFIC/setup/). It gets a new password, code and keys.
+2. Replace the values in Cloudflare, under Settings, Variables and Secrets.
+3. Put the new file on the display computer.
 4. Sign everyone out and reset the affected accounts.

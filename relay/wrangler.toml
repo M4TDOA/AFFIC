@@ -1,0 +1,14 @@
+# The AFFIC relay, a Cloudflare Worker.
+# Easiest: the setup page at https://m4tdoa.github.io/AFFIC/setup/
+# By hand: npx wrangler deploy, then npx wrangler secret bulk affic-secrets.json
+name = "affic-relay"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[durable_objects.bindings]]
+name = "RELAY"
+class_name = "Relay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Relay"]
