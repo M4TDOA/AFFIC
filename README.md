@@ -1,6 +1,6 @@
 <p align="center"><img src="site/img/icon.png" width="96" alt=""></p>
 <h1 align="center">AFFIC</h1>
-<p align="center">A free wall display for offices, lobbies and team rooms.<br>One file on the TV, and a remote you open from anywhere.</p>
+<p align="center">A wall display for offices, lobbies and team rooms.<br>One file on the TV, and a remote you open from anywhere.</p>
 <p align="center"><a href="https://m4tdoa.github.io/AFFIC/setup/"><b>Set up a screen</b></a> &nbsp; <a href="https://m4tdoa.github.io/AFFIC/"><b>Website</b></a> &nbsp; <a href="#français"><b>Français</b></a></p>
 
 ![Home page](site/img/home.webp)
@@ -50,7 +50,7 @@ After changing `screen/`, `relay/src/` or `docs/`, rebuild the relay with `pip i
 
 ## Français
 
-AFFIC est un écran mural gratuit pour les bureaux, les entrées et les salles d’équipe : un seul fichier sur l’ordinateur du téléviseur, et une télécommande à ouvrir de partout.
+AFFIC est un écran mural pour les bureaux, les entrées et les salles d’équipe : un seul fichier sur l’ordinateur du téléviseur, et une télécommande à ouvrir de partout.
 
 1. Ouvrez la [page d’installation](https://m4tdoa.github.io/AFFIC/setup/?lang=fr) et choisissez ce que l’écran affiche.
 2. Ajoutez la télécommande si vous en voulez une. La page prépare les clés, vous les collez dans Cloudflare.
