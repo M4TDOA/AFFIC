@@ -60,4 +60,4 @@ Tout est expliqué dans le [guide complet](docs/guide.fr.md).
 
 ## Credits
 
-Made by [M4TDOA](https://github.com/M4TDOA), under the [MIT licence](LICENSE). The website uses the Archivo typeface ([OFL](site/fonts/OFL.txt)). Weather by [Open-Meteo](https://open-meteo.com).
+Made by [M4TDOA](https://github.com/M4TDOA) with [Claude](https://github.com/claude), an AI assistant by Anthropic, under the [MIT licence](LICENSE). The website uses the Archivo typeface ([OFL](site/fonts/OFL.txt)). Weather by [Open-Meteo](https://open-meteo.com).
