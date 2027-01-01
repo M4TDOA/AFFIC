@@ -1,72 +1,78 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="app" style="--bg:#1c3f31;--fg:#fff;--hot:#e4572f;--onhot:#161412;--fit:5.5">
 <head>
 <meta charset="utf-8">
-<title>AFFIC</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFFIC, a wall display in one file</title>
 <meta name="description" content="A wall display for offices, lobbies and team rooms. One file on the TV, and a remote you open from anywhere.">
+<link rel="canonical" href="https://m4tdoa.github.io/AFFIC/">
 <meta property="og:title" content="AFFIC, a wall display in one file">
 <meta property="og:description" content="Weather, news, scores and your own messages on any TV, with a remote you open from anywhere.">
 <meta property="og:image" content="https://m4tdoa.github.io/AFFIC/img/social.png">
 <link rel="icon" href="img/icon.png">
+<!-- The look shared by all M4TDOA websites: https://github.com/M4TDOA/M4TDOA.github.io/blob/main/ui.css -->
+<link rel="preload" href="https://m4tdoa.github.io/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="https://m4tdoa.github.io/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="https://m4tdoa.github.io/ui.css">
 <link rel="stylesheet" href="style.css">
-<style>
-.hero { background: var(--green); color: var(--cream); padding-bottom: clamp(40px, 6vw, 72px); }
-.lead { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px 60px; align-items: end; padding: clamp(24px, 4vw, 52px) 0 34px; } .lead p { font-size: 18.5px; margin-bottom: 20px; }
-.get { display: flex; flex-wrap: wrap; gap: 12px; }
-.try { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 20px; align-items: start; }
-.keys { display: grid; gap: 8px; } .keys b { font-weight: 640; margin-top: 10px; } .keys b:first-child { margin-top: 0; }
-.keys button { min-height: 44px; padding: 0 16px; border-radius: 5px; background: var(--leaf); font-weight: 600; text-align: left; } .keys button:hover { background: #37705a; } .keys button[aria-pressed=true] { background: var(--cream); color: var(--ink); }
-.hero .fine { font-size: 14.5px; color: #b7cdc1; margin-top: 14px; }
-.pages { background: var(--yellow); color: #241a02; } .wide { max-width: 760px; margin-bottom: 38px; } .wide p { font-size: 18.5px; }
-.trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; } .trio img { margin-bottom: 16px; } .trio p { margin-top: 4px; }
-.remote { background: var(--blue); color: var(--cream); } .two { display: grid; grid-template-columns: 1fr 1.25fr; gap: 40px 64px; align-items: center; } .two p { font-size: 18.5px; }
-.pts { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 16px; } .pts b { display: block; font-weight: 680; }
-.open { margin-top: 30px; } .open label { display: block; font-weight: 640; margin-bottom: 8px; } .open div { display: flex; flex-wrap: wrap; gap: 10px; }
-.open input { flex: 1 1 220px; min-height: 50px; padding: 0 16px; border: 0; border-radius: 6px; background: #fff; color: var(--ink); } .open p { font-size: 15px; margin-top: 8px; min-height: 24px; }
-.setup { background: var(--pale); } .steps { counter-reset: s; list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin: 30px 0 40px; }
-.steps li { counter-increment: s; border-top: 5px solid var(--ink); padding-top: 14px; } .steps li::before { content: counter(s); display: block; font-size: 46px; line-height: 1; font-weight: 760; font-stretch: 118%; margin-bottom: 10px; }
-.know { background: #fff; } .know .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 40px; } .know p { font-size: 16px; }
-@media (max-width: 900px) { .lead, .try, .two { grid-template-columns: minmax(0, 1fr); } .keys { display: flex; flex-wrap: wrap; } .keys b { flex: 1 0 100%; } }
-@media (max-width: 760px) { .trio, .steps, .know .grid { grid-template-columns: minmax(0, 1fr); } }
-</style>
 </head>
 <body>
-<header class="hero"><div class="in">
-  <nav><a class="home" href="./"><img src="img/icon.png" width="34" height="34" alt="">AFFIC</a>
-    <a class="hide" href="#remote" data-fr="Télécommande">Remote</a><a href="setup/" data-fr="Installation">Setup</a><a class="hide" href="https://github.com/M4TDOA/AFFIC">GitHub</a><button class="lang" type="button">FR</button></nav>
-  <div class="lead"><h1 data-fr="Un écran mural pour votre équipe, en un seul fichier">A wall display for your team, in one file</h1>
-    <div><p data-fr="Météo, nouvelles, scores, calendrier et vos propres messages, sur n’importe quel téléviseur relié à un ordinateur. Vous le changez de partout.">Weather, news, scores, a calendar and your own messages, on any TV with a computer behind it. You can change it from anywhere.</p>
-      <div class="get"><a class="btn" href="setup/" data-fr="Préparer un écran">Set up a screen</a><a class="btn line" href="#open" data-fr="Ouvrir ma télécommande">Open my remote</a></div></div></div>
-  <div class="try"><div class="tv" id="tv"><div style="background-image:url(img/home.webp)"></div></div>
-    <div class="keys"><b data-fr="Page">Page</b>
-      <button type="button" data-go="Accueil" data-fr="Accueil">Home</button><button type="button" data-go="Météo" data-fr="Météo">Weather</button><button type="button" data-go="Calendrier" data-fr="Calendrier">Calendar</button>
-      <b data-fr="Thème">Theme</b>
-      <button type="button" data-skin="classique" data-fr="Classique">Classic</button><button type="button" data-skin="relief">Relief</button><button type="button" data-skin="affiche" data-fr="Affiche">Poster</button><button type="button" data-skin="horizon">Horizon</button></div></div>
-  <p class="fine" data-fr="C’est le vrai écran, dans votre navigateur. Essayez une page ou un thème.">This is the real screen, running in your browser. Try a page or a theme.</p>
+<header class="hero"><div class="wrap">
+  <div class="top"><a class="back" href="https://m4tdoa.github.io/" data-fr="Retour à M4TDOA">Back to M4TDOA</a><button class="lang" type="button">FR</button><img class="icon" src="img/icon.png" width="56" height="56" alt=""></div>
+  <h1>AFFIC</h1>
+  <nav class="nav" aria-label="On this page"><a href="#features" data-fr="Fonctions">Features</a><a href="#remote" data-fr="Télécommande">Remote</a><a href="#setup" data-fr="Installation">Setup</a><a href="#know" data-fr="Détails">Details</a></nav>
+  <div class="split">
+    <div>
+      <h2 data-fr="Un écran mural pour votre équipe, en un seul fichier">A wall display for your team, in one file</h2>
+      <p class="about" data-fr="Météo, nouvelles, scores, calendrier et vos propres messages, sur n’importe quel téléviseur relié à un ordinateur. Vous le changez de partout.">Weather, news, scores, a calendar and your own messages, on any TV with a computer behind it. You can change it from anywhere.</p>
+      <div class="act"><a class="main" href="setup/" data-fr="Préparer un écran">Set up a screen</a><a href="#open" data-fr="Ouvrir ma télécommande">Open my remote</a></div>
+      <dl class="facts"><div><dt data-fr="Fonctionne avec">Works on</dt><dd data-fr="Un ordinateur avec Edge ou Chrome">Any computer with Edge or Chrome</dd></div><div><dt data-fr="Langues">Languages</dt><dd data-fr="Français et anglais">English and French</dd></div></dl>
+    </div>
+    <div>
+      <div class="tv" id="tv"><div style="background-image:url(img/home.webp)"></div></div>
+      <p class="small try" data-fr="C’est le vrai écran, dans votre navigateur. Essayez une page ou un thème.">This is the real screen, running in your browser. Try a page or a theme.</p>
+      <div class="keys"><b data-fr="Page">Page</b><button type="button" data-go="Accueil" data-fr="Accueil">Home</button><button type="button" data-go="Météo" data-fr="Météo">Weather</button><button type="button" data-go="Calendrier" data-fr="Calendrier">Calendar</button></div>
+      <div class="keys"><b data-fr="Thème">Theme</b><button type="button" data-skin="classique" data-fr="Classique">Classic</button><button type="button" data-skin="relief">Relief</button><button type="button" data-skin="affiche" data-fr="Affiche">Poster</button><button type="button" data-skin="horizon">Horizon</button></div>
+    </div>
+  </div>
 </div></header>
 <main>
-<section class="band pages"><div class="in"><div class="wide"><h2 data-fr="Gardez les pages utiles, cachez les autres">Keep the pages you need, hide the rest</h2><p data-fr="Une vingtaine de pages, dans l’ordre que vous voulez, chacune affichée quelques secondes.">About twenty pages, in the order you like, each shown for a few seconds.</p></div>
-  <div class="trio"><div><img class="shot" src="img/weather.webp" width="1280" height="720" loading="lazy" alt="The weather page: a week of highs and lows" data-fr-alt="La page météo : une semaine de températures"><h3 data-fr="Ce qui se passe">What is going on</h3><p data-fr="Météo, nouvelles de vos fils RSS, sports, pannes Internet, musique, films et jeux.">Weather, news from any RSS feed, sports, Internet outages, music, movies and games.</p></div>
-    <div><img class="shot" src="img/message.webp" width="1280" height="720" loading="lazy" alt="An announcement page" data-fr-alt="Une page d’annonce"><h3 data-fr="Ce que vous avez à dire">What you want to say</h3><p data-fr="Annonces, bandeau d’alerte, fêtes et événements, ou une page dessinée dans l’éditeur visuel.">Announcements, an alert banner, birthdays and events, or a page you draw in the visual editor.</p></div>
-    <div><img class="shot" src="img/theme.webp" width="1280" height="720" loading="lazy" alt="The home page in the Poster theme" data-fr-alt="L’accueil avec le thème Affiche"><h3 data-fr="À votre goût">Looks that change</h3><p data-fr="Des thèmes qui suivent les saisons et les fêtes, clairs ou sombres, et un écran noir la nuit.">Themes that follow the seasons and holidays, light or dark, and a black screen at night.</p></div></div></div></section>
+<section class="paper sec" id="features"><div class="wrap">
+  <h2 data-fr="Gardez les pages utiles, cachez les autres">Keep the pages you need, hide the rest</h2><p class="about" data-fr="Une vingtaine de pages, dans l’ordre que vous voulez, chacune affichée quelques secondes.">About twenty pages, in the order you like, each shown for a few seconds.</p>
+  <ul class="does"><li><img class="shot" src="img/weather.webp" width="1280" height="720" loading="lazy" alt="The weather page: a week of highs and lows" data-fr-alt="La page météo : une semaine de températures"><h3 data-fr="Ce qui se passe">What is going on</h3><p data-fr="Météo, nouvelles de vos fils RSS, sports, pannes Internet, musique, films et jeux.">Weather, news from any RSS feed, sports, Internet outages, music, movies and games.</p></li><li><img class="shot" src="img/message.webp" width="1280" height="720" loading="lazy" alt="An announcement page" data-fr-alt="Une page d’annonce"><h3 data-fr="Ce que vous avez à dire">What you want to say</h3><p data-fr="Annonces, bandeau d’alerte, fêtes et événements, ou une page dessinée dans l’éditeur visuel.">Announcements, an alert banner, birthdays and events, or a page you draw in the visual editor.</p></li><li><img class="shot" src="img/theme.webp" width="1280" height="720" loading="lazy" alt="The home page in the Poster theme" data-fr-alt="L’accueil avec le thème Affiche"><h3 data-fr="À votre goût">Looks that change</h3><p data-fr="Des thèmes qui suivent les saisons et les fêtes, clairs ou sombres, et un écran noir la nuit.">Themes that follow the seasons and holidays, light or dark, and a black screen at night.</p></li></ul>
+</div></section>
 
-<section class="band remote" id="remote"><div class="in two"><div><h2 data-fr="Changez-le depuis votre bureau, ou votre téléphone">Change it from your desk, or your phone</h2><p data-fr="La télécommande est votre propre page Web, sur votre compte Cloudflare gratuit. L’écran réagit en quelques secondes.">The remote is a web page of your own, on your free Cloudflare account. The screen follows within seconds.</p>
-  <ul class="pts"><li><b data-fr="Tous les réglages">Every setting</b><span data-fr="Pages, thèmes, fils, messages, mises à jour et retour en arrière.">Pages, themes, feeds, messages, updates and going back a version.</span></li><li><b data-fr="Un compte par personne">An account for each person</b><span data-fr="Choisissez qui peut suggérer, changer les pages ou tout gérer.">Choose who can suggest, change pages or manage everything.</span></li><li><b data-fr="Commandes chiffrées">Encrypted commands</b><span data-fr="Entre la télécommande et l’écran, les messages gardés dans la boîte aux lettres sont chiffrés avec votre clé.">Messages waiting between the remote and the screen are encrypted with your own key.</span></li></ul>
-  <form class="open" id="open"><label for="addr" data-fr="Déjà installé? Ouvrez votre télécommande">Already set up? Open your remote</label><div><input id="addr" inputmode="url" autocomplete="url" spellcheck="false" placeholder="affic-relay.your-name.workers.dev" data-fr-placeholder="affic-relay.votre-nom.workers.dev"><button class="btn" data-fr="Ouvrir">Open</button></div><p id="addr-m" role="status"></p></form></div>
-  <img class="shot" src="img/remote.webp" width="1440" height="960" loading="lazy" alt="The remote: a list of settings on the left and the screen’s status" data-fr-alt="La télécommande : les réglages à gauche et l’état de l’écran"></div></section>
+<section class="brand sec" id="remote"><div class="wrap">
+  <div class="split feat"><div><h2 data-fr="Changez-le depuis votre bureau, ou votre téléphone">Change it from your desk, or your phone</h2><p class="about" data-fr="La télécommande est votre propre page Web, sur votre compte Cloudflare gratuit. L’écran réagit en quelques secondes.">The remote is a web page of your own, on your free Cloudflare account. The screen follows within seconds.</p>
+  <form class="open" id="open"><label class="h" for="addr" data-fr="Déjà installé? Ouvrez votre télécommande">Already set up? Open your remote</label><div><input class="input" id="addr" inputmode="url" autocomplete="url" spellcheck="false" placeholder="affic-relay.your-name.workers.dev" data-fr-placeholder="affic-relay.votre-nom.workers.dev"><button class="main" data-fr="Ouvrir">Open</button></div><p id="addr-m" role="status"></p></form></div>
+    <img class="shot" src="img/remote.webp" width="1440" height="960" loading="lazy" alt="The remote: a list of settings on the left and the screen’s status" data-fr-alt="La télécommande : les réglages à gauche et l’état de l’écran"></div>
+  <ul class="does"><li><h3 data-fr="Tous les réglages">Every setting</h3><p data-fr="Pages, thèmes, fils, messages, mises à jour et retour en arrière.">Pages, themes, feeds, messages, updates and going back a version.</p></li><li><h3 data-fr="Un compte par personne">An account for each person</h3><p data-fr="Choisissez qui peut suggérer, changer les pages ou tout gérer.">Choose who can suggest, change pages or manage everything.</p></li><li><h3 data-fr="Commandes chiffrées">Encrypted commands</h3><p data-fr="Entre la télécommande et l’écran, les messages gardés dans la boîte aux lettres sont chiffrés avec votre clé.">Messages waiting between the remote and the screen are encrypted with your own key.</p></li></ul>
+</div></section>
 
-<section class="band setup"><div class="in"><h2 data-fr="Prêt en trois étapes">Ready in three steps</h2>
+<section class="sun sec" id="setup"><div class="wrap">
+  <h2 data-fr="Prêt en trois étapes">Ready in three steps</h2>
   <ol class="steps"><li><h3 data-fr="Choisissez ce qui s’affiche">Choose what it shows</h3><p data-fr="Nom, ville, pages et thème, avec un aperçu en direct.">Name, city, pages and theme, with a live preview.</p></li><li><h3 data-fr="Ajoutez la télécommande">Add the remote</h3><p data-fr="Facultatif. La page prépare les clés; vous les collez dans Cloudflare.">Optional. The page makes the keys, you paste them into Cloudflare.</p></li><li><h3 data-fr="Mettez-le au mur">Put it on the wall</h3><p data-fr="Téléchargez votre fichier et ouvrez-le sur l’ordinateur du téléviseur.">Download your file and open it on the TV’s computer.</p></li></ol>
-  <a class="btn dark" href="setup/" data-fr="Préparer un écran">Set up a screen</a></div></section>
+  <div class="act"><a class="main" href="setup/" data-fr="Préparer un écran">Set up a screen</a></div>
+</div></section>
 
-<section class="band know"><div class="in"><h2 data-fr="Bon à savoir">Good to know</h2><div class="grid">
-  <div><h3 data-fr="Ce qu’il faut">What you need</h3><p data-fr="Un téléviseur ou un moniteur, un ordinateur avec Edge ou Chrome, et Internet.">A TV or monitor, a computer with Edge or Chrome, and Internet.</p></div>
-  <div><h3 data-fr="Deux pages demandent une clé gratuite">Two pages need a free key</h3><p data-fr="La bourse utilise Finnhub et les films utilisent TMDB. Le reste fonctionne sans compte.">The stock market uses Finnhub and movies use TMDB. The rest works without an account.</p></div>
-  <div><h3 data-fr="Certains réseaux bloquent workers.dev">Some networks block workers.dev</h3><p data-fr="La télécommande utilise cette adresse. Au travail ou à l’école, demandez de l’autoriser au besoin.">The remote uses that address. At work or school, you may have to ask for it to be allowed.</p></div>
-  <div><h3 data-fr="Votre fichier contient votre mot de passe">Your file holds your password</h3><p data-fr="Il est préparé dans votre navigateur et n’est envoyé nulle part. Ne le partagez pas.">It is made in your browser and is not uploaded. Do not share it.</p></div></div></div></section>
+<section class="paper sec" id="know"><div class="wrap">
+  <h2 data-fr="Bon à savoir">Good to know</h2>
+  <ul class="does four"><li><h3 data-fr="Ce qu’il faut">What you need</h3><p data-fr="Un téléviseur ou un moniteur, un ordinateur avec Edge ou Chrome, et Internet.">A TV or monitor, a computer with Edge or Chrome, and Internet.</p></li><li><h3 data-fr="Deux pages demandent une clé gratuite">Two pages need a free key</h3><p data-fr="La bourse utilise Finnhub et les films utilisent TMDB. Le reste fonctionne sans compte.">The stock market uses Finnhub and movies use TMDB. The rest works without an account.</p></li><li><h3 data-fr="Certains réseaux bloquent workers.dev">Some networks block workers.dev</h3><p data-fr="La télécommande utilise cette adresse. Au travail ou à l’école, demandez de l’autoriser au besoin.">The remote uses that address. At work or school, you may have to ask for it to be allowed.</p></li><li><h3 data-fr="Votre fichier contient votre mot de passe">Your file holds your password</h3><p data-fr="Il est préparé dans votre navigateur et n’est envoyé nulle part. Ne le partagez pas.">It is made in your browser and is not uploaded. Do not share it.</p></li></ul>
+</div></section>
+
 </main>
-<footer><div class="in"><div><h2 data-fr="Il vous reste un mur libre?">Got a spare wall?</h2><a class="btn" href="setup/" data-fr="Préparer un écran">Set up a screen</a></div><p><span data-fr="Fait par">Made by</span> <a href="https://github.com/M4TDOA">M4TDOA</a>. <a id="guide" href="https://github.com/M4TDOA/AFFIC/blob/main/docs/guide.md" data-fr="Guide complet">Full guide</a>.</p></div></footer>
+
+<footer class="end sec" id="more"><div class="wrap">
+  <div class="split">
+    <h2 data-fr="Autres projets de M4TDOA">More from M4TDOA</h2>
+    <ul class="rows">
+      <li><a href="https://m4tdoa.github.io/"><b>M4TDOA</b><span data-fr="Mon portfolio, avec tous mes autres projets">My portfolio, with all my other projects</span></a></li>
+      <li><a href="https://github.com/M4TDOA/AFFIC"><b data-fr="Code source">Source code</b><span data-fr="Tout est sur GitHub">Everything is on GitHub</span></a></li>
+      <li><a href="https://github.com/M4TDOA/AFFIC/blob/main/docs/guide.md" id="guide"><b data-fr="Guide complet">Full guide</b><span data-fr="Tout le fonctionnement, étape par étape">How everything works, step by step</span></a></li>
+      <li><a href="https://github.com/M4TDOA/AFFIC/issues"><b data-fr="Signaler un problème">Report a problem</b><span data-fr="Dites-moi ce qui ne fonctionne pas">Tell me what does not work</span></a></li>
+    </ul>
+  </div>
+</div></footer>
 <script type="module">
 import { lang, t, onLang, liveScreen, relayUrl, savedRelay, saveRelay } from './common.js';
 const $ = s => document.querySelector(s);
@@ -77,7 +83,7 @@ const tv = liveScreen($('#tv'), settings(), press);
 const load = () => tv.load(settings()).catch(() => {}); // the still picture stays if the screen cannot load
 const guide = () => $('#guide').href = `https://github.com/M4TDOA/AFFIC/blob/main/docs/guide${t('', '.fr')}.md`;
 press(); load(); guide(); onLang(() => { load(); guide(); });
-$('.keys').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.skin) { skin = b.dataset.skin; tv.set(settings()); } else tv.go(b.dataset.go); press(); };
+for (const k of document.querySelectorAll('.keys')) k.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.skin) { skin = b.dataset.skin; tv.set(settings()); } else tv.go(b.dataset.go); press(); };
 $('#addr').value = savedRelay().replace('https://', '');
 $('#open').onsubmit = e => { e.preventDefault(); const u = relayUrl($('#addr').value); if (!u) { $('#addr-m').textContent = t('Type the address Cloudflare gave you. It ends in workers.dev.', 'Tapez l’adresse donnée par Cloudflare. Elle finit par workers.dev.'); $('#addr').focus(); return; } saveRelay(u); location.href = u; };
 </script>
